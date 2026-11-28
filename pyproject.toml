@@ -1,0 +1,7 @@
+[tool.ruff]
+# minimal configuration – you can extend later
+line-length = 88
+select = ["E", "F", "W", "C90"]
+
+[tool.pytest.ini_options]
+# no special options needed for now
