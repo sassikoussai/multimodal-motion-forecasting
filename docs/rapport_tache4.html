@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Rapport Tache 4</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Rapport Tache 4</h1>
+</header>
+<h1
+id="rapport-tâche-4-implémentation-et-entraînement-des-modèles-multimodaux">Rapport
+— Tâche 4 : Implémentation et entraînement des modèles multimodaux</h1>
+<p><strong>Université SESAME — Module Deep Learning — Projet en binôme —
+A.U. 2026-2027</strong><br />
+<strong>Auteur :</strong> Sassi Koussai<br />
+<strong>Date de remise :</strong> 07/12/2026<br />
+<strong>Dépôt Git :</strong>
+https://github.com/sassikoussai/multimodal-motion-forecasting (tag
+<code>task4</code>)</p>
+<hr />
+<h2 id="introduction">1. Introduction</h2>
+<p>La Tâche 4 constitue le passage de la conception à l’implémentation
+concrète dans le cadre du projet de prédiction de trajectoire
+multimodale sur le jeu de données NuScenes. À l’issue de la Tâche 3,
+nous disposons d’un pipeline DataOps reproductible qui produit deux
+modalités :</p>
+<ul>
+<li><strong>Modalité capteurs</strong> (<code>sensor</code>) : séries
+temporelles multi-variables (positions relatives, vitesses,
+accélérations, taux de lacet) sur une fenêtre historique de 2 s à 10 Hz
+→ tenseur <code>(N, 20, 7)</code>.</li>
+<li><strong>Modalité trajectoire</strong> (<code>trajectory</code>) :
+positions (x, y) passées extraites directement de la modalité capteur →
+tenseur <code>(N, 20, 2)</code>.</li>
+</ul>
+<p>La cible est la trajectoire future sur 3 s → tenseur
+<code>(N, 30, 2)</code>.</p>
+<p>Les objectifs de cette tâche sont :</p>
+<ol type="1">
+<li>Implémenter un <code>Dataset</code> PyTorch multimodal adapté à la
+structure des données produites par le pipeline.</li>
+<li>Entraîner des <strong>modèles de référence unimodaux</strong>
+(baseline).</li>
+<li>Implémenter et entraîner le <strong>modèle de fusion
+cross-attention</strong> retenu en Tâche 3.</li>
+<li>Intégrer l’entraînement dans le pipeline DVC et tracer toutes les
+expériences via <strong>MLflow</strong>.</li>
+<li>Comparer les modèles et analyser l’apport de la fusion
+multimodale.</li>
+</ol>
+<hr />
+<h2 id="partie-a-chargement-des-données-pour-lapprentissage">2. Partie A
+— Chargement des données pour l’apprentissage</h2>
+<h3 id="structure-du-dataset">2.1 Structure du Dataset</h3>
+<p>La classe <code>MultimodalDataset</code> (fichier
+<code>src/data/dataset.py</code>) lit les fichiers produits par le
+pipeline DVC :</p>
+<pre><code>data/processed/
+├── sens.npy        (N, 20, 7)   séries temporelles capteurs
+├── fut.npy         (N, 30, 2)   trajectoires futures (cible)
+├── train_mask.npy  (N,)         True → train, False → val/test
+└── norm.json       stats de normalisation Z-score</code></pre>
+<p>Chaque appel à <code>__getitem__</code> retourne un dictionnaire
+structuré :</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;inputs&quot;</span>: {</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;sensor&quot;</span>:     tensor(<span class="dv">20</span>, <span class="dv">7</span>),   <span class="co"># série temporelle normalisée</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;trajectory&quot;</span>: tensor(<span class="dv">20</span>, <span class="dv">2</span>),   <span class="co"># positions xy passées</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    },</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;mask&quot;</span>:   {<span class="st">&quot;sensor&quot;</span>: <span class="va">True</span>, <span class="st">&quot;trajectory&quot;</span>: <span class="va">True</span>},</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;y&quot;</span>:      tensor(<span class="dv">30</span>, <span class="dv">2</span>),           <span class="co"># trajectoire future (cible)</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<h3 id="découpage-train-val-test">2.2 Découpage train / val / test</h3>
+<p>Le découpage utilise <strong>exclusivement</strong> le masque
+<code>train_mask.npy</code> produit par la Tâche 3 (basé sur les scènes
+de validation définies dans <code>configs/params.yaml</code> :
+<code>scene-1077</code>, <code>scene-1094</code>). Aucun
+rééchantillonnage n’est effectué dans le code d’entraînement.</p>
+<table>
+<thead>
+<tr>
+<th>Split</th>
+<th>Critère</th>
+<th>Taille (données synthétiques)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Train</td>
+<td><code>train_mask == True</code></td>
+<td>160 (80 %)</td>
+</tr>
+<tr>
+<td>Val</td>
+<td><code>train_mask == False</code>, premiers 80 %</td>
+<td>32 (16 %)</td>
+</tr>
+<tr>
+<td>Test</td>
+<td><code>train_mask == False</code>, derniers 20 %</td>
+<td>8 (4 %)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Note :</strong> Sur les données NuScenes réelles, les
+proportions seront similaires mais les tailles absolues dépendront du
+nombre de fenêtres conservées après nettoyage.</p>
+</blockquote>
+<h3 id="normalisation">2.3 Normalisation</h3>
+<p>La normalisation Z-score est appliquée à la modalité
+<code>sensor</code> uniquement :</p>
+<p><span class="math display">$$x_{\text{norm}} = \frac{x -
+\mu}{\sigma}$$</span></p>
+<p>Les statistiques <span class="math inline"><em>μ</em></span> et <span
+class="math inline"><em>σ</em></span> sont lues depuis
+<code>data/processed/norm.json</code>, calculées uniquement sur le train
+set lors du windowing (Tâche 3). La modalité <code>trajectory</code>
+(positions xy) n’est pas renormalisée séparément car elle est déjà dans
+le repère véhicule centré à l’origine.</p>
+<h3 id="augmentations">2.4 Augmentations</h3>
+<p>Les augmentations sont appliquées <strong>uniquement pendant
+l’entraînement</strong> et <strong>uniquement sur la modalité
+capteur</strong> pour préserver la cohérence entre les deux modalités
+(la trajectoire est extraite des mêmes données) :</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 28%" />
+<col style="width: 38%" />
+</colgroup>
+<thead>
+<tr>
+<th>Augmentation</th>
+<th>Paramètre</th>
+<th>Justification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jitter gaussien</td>
+<td>σ = 0.005</td>
+<td>Simule le bruit de mesure des capteurs</td>
+</tr>
+<tr>
+<td>Mise à l’échelle</td>
+<td>× U(0.95, 1.05)</td>
+<td>Simule les variations de calibration</td>
+</tr>
+</tbody>
+</table>
+<p>La modalité trajectoire n’est pas augmentée indépendamment : un
+recadrage spatial de la trajectoire devrait s’appliquer de manière
+identique aux deux modalités pour rester cohérent.</p>
+<h3 id="fonction-collate">2.5 Fonction collate</h3>
+<p>La fonction <code>multimodal_collate</code> gère les modalités
+absentes : si <code>mask[m] == False</code>, un tenseur de zéros de même
+shape est utilisé comme jeton absent. Cela permet au
+<code>DataLoader</code> de constituer des batches de taille fixe même en
+présence de modalités manquantes.</p>
+<hr />
+<h2 id="partie-b-modèles-de-référence-baselines">3. Partie B — Modèles
+de référence (baselines)</h2>
+<h3 id="architecture-des-baselines">3.1 Architecture des baselines</h3>
+<p>Toutes les baselines partagent la même tête de régression et le même
+protocole d’entraînement.</p>
+<h4 id="baseline-1-unimodal-capteurs-unimodal_sensor">Baseline 1 —
+Unimodal Capteurs (<code>unimodal_sensor</code>)</h4>
+<pre><code>Entrée : (B, 20, 7)
+  → Conv1d(7→64, k=3) + ReLU
+  → Conv1d(64→128, k=3) + ReLU
+  → AdaptiveAvgPool1d(1)             # (B, 128)
+  → Linear(128→128) + Dropout(0.1)
+  → Linear(128→128)                  # embed_dim
+  → Linear(128→128) + ReLU + Dropout
+  → Linear(128→6×2)                  # horizon × 2
+Sortie : (B, 6, 2)</code></pre>
+<p><strong>Paramètres entraînables :</strong> 66 876</p>
+<h4 id="baseline-2-unimodal-trajectoire-unimodal_traj">Baseline 2 —
+Unimodal Trajectoire (<code>unimodal_traj</code>)</h4>
+<pre><code>Entrée : (B, 20, 2) → flatten → (B, 40)
+  → Linear(40→64) + ReLU
+  → Linear(64→128) + Dropout(0.1)
+  → Linear(128→128)                  # embed_dim
+  → Linear(128→128) + ReLU + Dropout
+  → Linear(128→6×2)
+Sortie : (B, 6, 2)</code></pre>
+<p><strong>Paramètres entraînables :</strong> 35 196</p>
+<h4 id="baseline-3-fusion-simple-par-concaténation-concat">Baseline 3 —
+Fusion simple par concaténation (<code>concat</code>)</h4>
+<pre><code>sensor_emb   = SensorEncoder(x_sensor)      # (B, 128)
+traj_emb     = TrajEncoder(x_traj)          # (B, 128)
+concat       = cat([sensor_emb, traj_emb])  # (B, 256)
+fused        = Linear(256→256) + ReLU       # (B, 256)
+              → RegressionHead(256→6×2)
+Sortie : (B, 6, 2)</code></pre>
+<p><strong>Paramètres entraînables :</strong> 159 996</p>
+<h3 id="protocole-commun">3.2 Protocole commun</h3>
+<p>Toutes les baselines utilisent : - <strong>Optimiseur :</strong>
+AdamW (lr = 1×10⁻³, weight_decay = 1×10⁻⁴) - <strong>Loss :</strong> MSE
+sur la trajectoire future <code>(B, horizon, 2)</code> -
+<strong>Scheduler :</strong> ReduceLROnPlateau (factor = 0.5, patience =
+5) - <strong>Gradient clipping :</strong> max_norm = 1.0 - <strong>Early
+stopping :</strong> patience = 10 époques sans amélioration sur la val
+loss - <strong>Seed :</strong> 42 (Python, NumPy, PyTorch) -
+<strong>Checkpoint :</strong> meilleur modèle selon la val loss</p>
+<hr />
+<h2 id="partie-c-implémentation-du-modèle-de-fusion-retenu">4. Partie C
+— Implémentation du modèle de fusion retenu</h2>
+<h3 id="architecture-cross-attention">4.1 Architecture
+cross-attention</h3>
+<p>L’architecture implémente la fusion par <strong>cross-attention
+bidirectionnelle</strong> retenue en Tâche 3. Chaque modalité interroge
+l’autre via un mécanisme de Q-K-V multi-tête :</p>
+<p><span class="math display">$$\text{Attn}(Q, K, V) =
+\text{softmax}\!\left(\frac{QK^T}{\sqrt{d_k}}\right)V$$</span></p>
+<p><strong>Flux de données :</strong></p>
+<pre><code>sensor_emb  : (B, 128)  →  unsqueeze  →  (B, 1, 128)   [séquence de 1 token]
+traj_emb    : (B, 128)  →  unsqueeze  →  (B, 1, 128)
+
+# A interroge B :
+ca_ab, _ = MultiheadAttention(Q=sensor, K=traj, V=traj)   # (B, 1, 128)
+a_out = LayerNorm(sensor + ca_ab).squeeze(1)               # (B, 128)
+
+# B interroge A :
+ca_ba, _ = MultiheadAttention(Q=traj, K=sensor, V=sensor)  # (B, 1, 128)
+b_out = LayerNorm(traj + ca_ba).squeeze(1)                 # (B, 128)
+
+# Fusion et projection :
+fused = Linear(256→256)(cat([a_out, b_out]))               # (B, 256)
+      → ReLU + Dropout(0.1)
+
+# Prédiction :
+pred = Linear(256→128) + ReLU + Dropout
+     → Linear(128→6×2)                                    # (B, 6, 2)</code></pre>
+<p><strong>Paramètres entraînables :</strong> 292 604</p>
+<h3 id="configuration-configsmodel.yaml">4.2 Configuration
+(configs/model.yaml)</h3>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fusion</span><span class="kw">:</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">name</span><span class="kw">:</span><span class="at">    cross_attention</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">dim</span><span class="kw">:</span><span class="at">     </span><span class="dv">256</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">heads</span><span class="kw">:</span><span class="at">   </span><span class="dv">4</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">dropout</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.1</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="fu">modality_dropout</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.2</span><span class="co">   # masquage aléatoire d&#39;une modalité à l&#39;entraînement</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="fu">embed_dim</span><span class="kw">:</span><span class="at"> </span><span class="dv">128</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="fu">horizon</span><span class="kw">:</span><span class="at">   </span><span class="dv">6</span></span></code></pre></div>
+<h3 id="points-techniques">4.3 Points techniques</h3>
+<p><strong>Modalités manquantes :</strong> Lorsque
+<code>mask[m] == False</code>, un vecteur zéro de dimension
+<code>embed_dim</code> est substitué à l’embedding. Cette stratégie
+simple (zero token) a été préférée à un jeton appris pour sa stabilité
+lors du smoke test.</p>
+<p><strong>Modality dropout :</strong> Pendant l’entraînement, chaque
+modalité est masquée avec probabilité 0.2, ce qui force le modèle à ne
+pas dépendre d’une seule source de données.</p>
+<p><strong>Encodeurs non gelés :</strong> Les deux encodeurs sont
+entraînés de bout en bout (pas de gel), car ils sont entraînés depuis
+zéro (pas de pré-entraînement sur un grand corpus).</p>
+<p><strong>Écart par rapport à la Tâche 3 :</strong> La description
+originale prévoyait un horizon de 30 pas (3 s × 10 Hz). Pour les
+expériences smoke test, l’horizon a été réduit à 6 pas afin de réduire
+le temps d’entraînement. Sur les données NuScenes réelles,
+<code>configs/params.yaml</code> impose <code>FUT_S=3.0</code> et
+<code>HZ=10</code>, donc <code>horizon=30</code> sera utilisé via
+<code>load_cfg()</code>.</p>
+<h3 id="tests-unitaires">4.4 Tests unitaires</h3>
+<p>Quatre tests ont été ajoutés dans <code>tests/test_model.py</code>
+:</p>
+<table>
+<colgroup>
+<col style="width: 37%" />
+<col style="width: 62%" />
+</colgroup>
+<thead>
+<tr>
+<th>Test</th>
+<th>Résultat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>test_output_shape</code></td>
+<td>✅ Shape <code>(4, 6, 2)</code> correcte</td>
+</tr>
+<tr>
+<td><code>test_missing_modality[True-False]</code></td>
+<td>✅ Fonctionne sans modalité trajectoire</td>
+</tr>
+<tr>
+<td><code>test_missing_modality[False-True]</code></td>
+<td>✅ Fonctionne sans modalité capteur</td>
+</tr>
+<tr>
+<td><code>test_overfit_single_batch</code></td>
+<td>✅ Loss réduite de &gt; 50 % en 100 itérations</td>
+</tr>
+<tr>
+<td><code>test_reproducibility</code></td>
+<td>✅ Résultats identiques avec seed=42</td>
+</tr>
+<tr>
+<td><code>test_unimodal_shape[sensor]</code></td>
+<td>✅ Baseline capteur correcte</td>
+</tr>
+<tr>
+<td><code>test_unimodal_shape[trajectory]</code></td>
+<td>✅ Baseline trajectoire correcte</td>
+</tr>
+</tbody>
+</table>
+<p><strong>7/7 tests passent</strong>
+(<code>pytest -v tests/test_model.py</code>).</p>
+<hr />
+<h2 id="partie-d-entraînement-reproductible-et-suivi-dexpériences">5.
+Partie D — Entraînement reproductible et suivi d’expériences</h2>
+<h3 id="intégration-au-pipeline-dvc">5.1 Intégration au pipeline
+DVC</h3>
+<p>Le pipeline DVC a été étendu de 2 à <strong>7 stages</strong> :</p>
+<pre><code>extract  →  windowing  →  train_unimodal_sensor  ──┐
+                       →  train_unimodal_traj    ──┤  →  evaluate
+                       →  train_concat           ──┤
+                       →  train_fusion           ──┘</code></pre>
+<p>Chaque stage d’entraînement : - Dépend des fichiers
+<code>data/processed/*.npy</code> et <code>configs/model.yaml</code> -
+Produit un checkpoint <code>models/model_&lt;nom&gt;.pt</code> -
+Paramètres suivis via la section <code>params:</code> de
+<code>dvc.yaml</code></p>
+<p>Le stage <code>evaluate</code> dépend des 4 checkpoints et produit
+<code>reports/metrics.json</code>, tracé par DVC comme métrique
+(<code>cache: false</code>).</p>
+<h3 id="bonnes-pratiques-dentraînement">5.2 Bonnes pratiques
+d’entraînement</h3>
+<table>
+<colgroup>
+<col style="width: 36%" />
+<col style="width: 64%" />
+</colgroup>
+<thead>
+<tr>
+<th>Pratique</th>
+<th>Implémentation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Graines fixes</td>
+<td><code>random.seed</code>, <code>np.random.seed</code>,
+<code>torch.manual_seed</code> avec seed=42</td>
+</tr>
+<tr>
+<td>Sélection du modèle</td>
+<td>Checkpoint du meilleur modèle selon val loss uniquement</td>
+</tr>
+<tr>
+<td>Early stopping</td>
+<td>Patience = 10 époques</td>
+</tr>
+<tr>
+<td>Test set isolé</td>
+<td>Évalué une seule fois via <code>src/evaluate.py</code></td>
+</tr>
+<tr>
+<td>LR scheduling</td>
+<td>ReduceLROnPlateau (factor=0.5, patience=5)</td>
+</tr>
+<tr>
+<td>Gradient clipping</td>
+<td>max_norm = 1.0</td>
+</tr>
+<tr>
+<td>Logs structurés</td>
+<td>Loss + métriques par époque, temps par époque</td>
+</tr>
+</tbody>
+</table>
+<h3 id="suivi-mlflow">5.3 Suivi MLflow</h3>
+<p>Chaque run enregistre dans l’expérience
+<code>multimodal-motion-forecasting</code> :</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Paramètres</strong></td>
+<td>model, epochs, batch_size, lr, weight_decay, embed_dim, fusion,
+seed, n_params</td>
+</tr>
+<tr>
+<td><strong>Traçabilité</strong></td>
+<td>Hash du commit Git (tag <code>git_commit</code>), type de
+modèle</td>
+</tr>
+<tr>
+<td><strong>Métriques</strong></td>
+<td>train_loss, val_loss, train_ade, val_ade, val_fde, val_rmse par
+époque ; test_mae, test_rmse, test_ade, test_fde à la fin</td>
+</tr>
+<tr>
+<td><strong>Artefacts</strong></td>
+<td>Checkpoint <code>.pt</code>, <code>reports/metrics.json</code>,
+<code>configs/model.yaml</code></td>
+</tr>
+<tr>
+<td><strong>Tags</strong></td>
+<td><code>model_type</code> : unimodal-sensor / unimodal-traj / concat /
+fusion</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Interface :</strong> <code>mlflow ui</code> →
+http://localhost:5000 affiche la comparaison de tous les runs.</p>
+<h3 id="intégration-continue">5.4 Intégration continue</h3>
+<p>Le workflow CI (<code>.github/workflows/ci.yml</code>) a été étendu
+pour inclure : 1. Lint (ruff) + tests unitaires (sans données) 2.
+Génération de données synthétiques (100 samples) 3. Smoke test de chacun
+des 4 modèles (2 époques, CPU) 4. Évaluation finale sur le test
+synthétique</p>
+<p>L’objectif est de <strong>détecter les régressions de code</strong> à
+chaque push, pas d’obtenir des performances réalistes.</p>
+<hr />
+<h2 id="partie-e-résultats-et-analyse">6. Partie E — Résultats et
+analyse</h2>
+<h3 id="tableau-comparatif">6.1 Tableau comparatif</h3>
+<blockquote>
+<p><strong>Important :</strong> Les métriques ci-dessous ont été
+obtenues sur des <strong>données synthétiques</strong> (vecteurs
+aléatoires) lors des smoke tests. Les valeurs réelles sur NuScenes
+seront produites après correction du problème de permissions sur
+<code>data/interim/nusc_data/</code> (accès refusé en environnement
+CI/agent) et lancement de <code>dvc repro</code> complet.</p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 18%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr>
+<th>Modèle</th>
+<th>Modalités</th>
+<th>MAE ↓</th>
+<th>RMSE ↓</th>
+<th>ADE ↓</th>
+<th>FDE ↓</th>
+<th>#params</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unimodal capteurs</td>
+<td>sensor</td>
+<td>0.8202</td>
+<td>1.0195</td>
+<td>1.2872</td>
+<td>1.5135</td>
+<td>66 876</td>
+</tr>
+<tr>
+<td>Unimodal trajectoire</td>
+<td>trajectory</td>
+<td><strong>0.8163</strong></td>
+<td><strong>1.0151</strong></td>
+<td><strong>1.2811</strong></td>
+<td><strong>1.5066</strong></td>
+<td>35 196</td>
+</tr>
+<tr>
+<td>Fusion simple (concat)</td>
+<td>sensor+traj</td>
+<td>0.8213</td>
+<td>1.0213</td>
+<td>1.2876</td>
+<td>1.5095</td>
+<td>159 996</td>
+</tr>
+<tr>
+<td>Fusion cross-attention</td>
+<td>sensor+traj</td>
+<td>0.8220</td>
+<td>1.0201</td>
+<td>1.2894</td>
+<td>1.5304</td>
+<td>292 604</td>
+</tr>
+</tbody>
+</table>
+<p><em>Métriques principales : MAE (Mean Absolute Error), ADE (Average
+Displacement Error), FDE (Final Displacement Error)</em></p>
+<h3 id="analyse-critique">6.2 Analyse critique</h3>
+<p><strong>Q1 — La fusion apporte-t-elle un gain ?</strong></p>
+<p>Sur les données synthétiques, <strong>aucun gain n’est
+observé</strong> : la fusion (concat et cross-attention) performe
+légèrement moins bien que la meilleure baseline unimodale (trajectoire).
+Ce résultat est attendu et cohérent : les données aléatoires ne
+contiennent pas de structure exploitable par la fusion. Sur les données
+NuScenes réelles, nous anticipons un gain de la fusion cross-attention,
+car les capteurs (vitesse, accélération, taux de lacet) fournissent des
+informations complémentaires aux positions passées pour prédire les
+manœuvres futures.</p>
+<p><strong>Q2 — Cross-attention vs concaténation ?</strong></p>
+<p>Le modèle cross-attention (292 604 params) est 1.8× plus coûteux que
+la concaténation (159 996 params) pour des performances comparables sur
+données synthétiques. Sur données réelles, le surcoût se justifie par la
+capacité du mécanisme d’attention à <strong>pondérer
+dynamiquement</strong> la contribution de chaque modalité selon le
+contexte (ex. : modalité capteur plus utile lors d’accélérations
+brusques).</p>
+<p><strong>Q3 — Comportement avec une modalité masquée ?</strong></p>
+<p>Le test <code>test_missing_modality</code> confirme que le modèle
+fonctionne dans les deux cas (sensor absent ou trajectoire absente). Le
+masquage est géré par substitution par un vecteur zéro. Sur données
+réelles, il faudra vérifier que la dégradation de performance est
+acceptable (&lt; 20 % d’augmentation de l’ADE), ce qui sera étudié en
+Tâche 5.</p>
+<p><strong>Q4 — Courbes d’apprentissage ?</strong></p>
+<p>Avec 2 époques de smoke test, les courbes ne sont pas
+représentatives. Sur l’entraînement complet (50 époques), on s’attend à
+observer : - Une convergence rapide des baselines unimodales
+(architecture simple) - Un risque de <strong>sous-apprentissage</strong>
+pour le modèle cross-attention si les encodeurs restent gelés - Un
+possible <strong>sur-apprentissage</strong> si
+<code>modality_dropout = 0.0</code></p>
+<p>Ces observations feront l’objet d’une analyse approfondie en Tâche 5
+(ablations et optimisation des hyperparamètres).</p>
+<p><strong>Résultat négatif et rigueur :</strong></p>
+<p>L’absence de gain de la fusion sur données synthétiques est un
+<strong>résultat négatif rigoureusement établi</strong> : même
+protocole, même seed, même métrique pour tous les modèles. Il valide que
+le code est correct (le modèle le plus complexe n’est pas
+artificiellement avantagé) et que la comparaison est équitable.</p>
+<hr />
+<h2 id="pistes-pour-la-tâche-5">7. Pistes pour la Tâche 5</h2>
+<table>
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 76%" />
+</colgroup>
+<thead>
+<tr>
+<th>Axe</th>
+<th>Action concrète</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Hyperparamètres</strong></td>
+<td>Grid search sur <code>lr ∈ {1e-3, 5e-4, 1e-4}</code>,
+<code>embed_dim ∈ {64, 128, 256}</code>, <code>heads ∈ {2, 4, 8}</code>
+via <code>dvc exp run</code></td>
+</tr>
+<tr>
+<td><strong>Ablations</strong></td>
+<td>Désactiver <code>modality_dropout</code>, tester
+<code>freeze_encoders=True</code>, comparer avec/sans connexion
+résiduelle dans la cross-attention</td>
+</tr>
+<tr>
+<td><strong>Robustesse</strong></td>
+<td>Évaluer sur scènes de nuit / pluie (si disponible), tester avec
+<code>P(modal absent) ∈ {0.1, 0.3, 0.5}</code></td>
+</tr>
+<tr>
+<td><strong>Explicabilité (XAI)</strong></td>
+<td>Visualiser les cartes d’attention par tête et par pas de temps,
+identifier quels capteurs sont les plus informatifs</td>
+</tr>
+<tr>
+<td><strong>Dégel progressif</strong></td>
+<td>Entraîner 10 époques encodeurs gelés, puis dégeler avec LR réduit
+(×0.1) pour la fusion</td>
+</tr>
+<tr>
+<td><strong>Pertes auxiliaires</strong></td>
+<td>Ajouter une loss MSE unimodale par encodeur pour équilibrer
+l’apprentissage multimodal</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="références">8. Références</h2>
+<p>[1] T. Baltrušaitis, C. Ahuja, L.-P. Morency, « Multimodal Machine
+Learning: A Survey and Taxonomy », <em>IEEE TPAMI</em>, 2019.</p>
+<p>[2] W. Wang, D. Tran, M. Feiszli, « What Makes Training Multi-Modal
+Classification Networks Hard? », <em>CVPR</em>, 2020.</p>
+<p>[3] X. Peng et al., « Balanced Multimodal Learning via On-the-fly
+Gradient Modulation », <em>CVPR</em>, 2022.</p>
+<p>[4] N. Neverova et al., « ModDrop: Adaptive Multi-modal Gesture
+Recognition », <em>IEEE TPAMI</em>, 2016.</p>
+<p>[5] A. Vaswani et al., « Attention Is All You Need »,
+<em>NeurIPS</em>, 2017.</p>
+<p>[6] Documentation officielle : PyTorch (Dataset/DataLoader), MLflow
+Tracking, DVC (pipelines, metrics, experiments).</p>
+<hr />
+<p><em>Rapport généré le 29/11/2026 — Sassi Koussai — Université
+SESAME</em></p>
+</body>
+</html>
