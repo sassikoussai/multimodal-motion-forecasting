@@ -1,0 +1,36 @@
+# configs/model.yaml
+# Configuration du modèle multimodal — Tâche 4
+
+modalities: [sensor, trajectory]
+
+# Dimensions
+embed_dim: 128
+horizon: 6             # nombre de pas futurs à prédire (correspond à FUT_S * HZ)
+n_sensor_features: 11  # colonnes SENSOR_COLS dans params.yaml
+hist_len: 4            # HIST_S * HZ
+
+# Encodeurs
+encoders:
+  sensor: cnn1d
+  trajectory: mlp
+freeze_encoders: false  # true pour les entraînements rapides
+
+# Fusion (cross_attention ou concat)
+fusion:
+  name: cross_attention
+  dim: 256
+  heads: 4
+  dropout: 0.1
+
+# Régularisation
+modality_dropout: 0.2  # probabilité de masquer une modalité à l'entraînement
+
+# Entraînement
+train:
+  epochs: 50
+  batch_size: 64
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  patience: 10          # early stopping
+  seed: 42
+  grad_clip: 1.0
