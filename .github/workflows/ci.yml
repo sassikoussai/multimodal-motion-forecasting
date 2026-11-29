@@ -1,30 +1,37 @@
-name: CI
+name: CI — lint, tests & pipeline (mini-sample)
 
 on:
   push:
-    branches: [main]
+    branches: ["**"]
   pull_request:
     branches: [main]
 
 jobs:
-  build:
+  ci:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v3
-      - name: Set up Python
-        uses: actions/setup-python@v4
+      # ── Récupération du code ────────────────────────────────────────────────
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # ── Installation de Python ──────────────────────────────────────────────
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: "3.12"
+          cache: "pip"
+
+      # ── Installation des dépendances ────────────────────────────────────────
       - name: Install dependencies
-        run: |
-          python -m venv .venv
-          .venv\\Scripts\\activate
-          pip install -r requirements.txt
-      - name: Lint
-        run: |
-          .venv\\Scripts\\activate
-          ruff check .
-      - name: Test
-        run: |
-          .venv\\Scripts\\activate
-          pytest
+        run: pip install -e ".[dev]"
+
+      # ── Lint (style du code) ────────────────────────────────────────────────
+      - name: Lint with ruff
+        run: ruff check src/ tests/
+
+      # ── Tests unitaires ─────────────────────────────────────────────────────
+      # Le test de régression nécessite les données (non disponibles en CI),
+      # donc on exclut le marker requires_data.
+      - name: Run unit tests (sans données)
+        run: pytest -v -m "not requires_data"

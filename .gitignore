@@ -4,3 +4,19 @@ __pycache__/
 kaggle.json
 reports/*
 !reports/.gitkeep
+
+# Données — gérées par DVC, jamais par Git
+data/raw/
+data/interim/
+data/processed/
+
+# Cache DVC local
+.dvc/cache/
+.dvc/tmp/
+
+# Artefacts Python
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/

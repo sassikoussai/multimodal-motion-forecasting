@@ -1,0 +1,57 @@
+# src/common/config.py
+"""Configuration loader for the nuScenes pipeline.
+
+Ce module charge le fichier YAML `configs/params.yaml` et vérifie la présence des clés
+obligatoires utilisées dans le pipeline.  Les valeurs manquantes sont marquées
+`"TO CONFIRM"` afin que l'utilisateur puisse les compléter.
+
+All keys are documented en français comme demandé.
+"""
+
+import yaml
+from pathlib import Path
+from .logging import get_logger
+
+LOGGER = get_logger(__name__)
+
+REQUIRED_KEYS = [
+    "HZ",
+    "HIST_S",
+    "FUT_S",
+    "FRAME_STRIDE",
+    "MAX_GAP_S",
+    "MAX_SPEED",
+    "MAX_ACC",
+    "VAL_SCENES",
+    "SENSOR_COLS",
+]
+
+def load_config(path: Path = Path("configs/params.yaml")) -> dict:
+    """Charge le fichier de paramètres et valide les clés.
+
+    Args:
+        path: Chemin vers le fichier YAML (relatif au répertoire *src*).
+    Returns:
+        Un dictionnaire contenant les paramètres.
+    """
+    cfg_path = path.resolve()
+    if not cfg_path.is_file():
+        raise FileNotFoundError(f"Config file not found: {cfg_path}")
+
+    with cfg_path.open("r", encoding="utf-8") as f:
+        cfg = yaml.safe_load(f) or {}
+
+    # Vérification des clés obligatoires
+    missing = [k for k in REQUIRED_KEYS if k not in cfg]
+    if missing:
+        for k in missing:
+            cfg[k] = "TO CONFIRM"
+        LOGGER.warning("Missing config keys: %s – set to 'TO CONFIRM'", missing)
+
+    # Normalisation des listes attendues
+    if isinstance(cfg.get("VAL_SCENES"), str):
+        cfg["VAL_SCENES"] = [s.strip() for s in cfg["VAL_SCENES"].split(",")]
+    if isinstance(cfg.get("SENSOR_COLS"), str):
+        cfg["SENSOR_COLS"] = [s.strip() for s in cfg["SENSOR_COLS"].split(",")]
+
+    return cfg

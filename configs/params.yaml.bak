@@ -1,0 +1,7 @@
+# Empty sections for configuration
+paths: {}
+sources: {}
+windowing: {}
+cleaning: {}
+split: {}
+seed: {}

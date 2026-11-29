@@ -1,2 +1,40 @@
-# DVC pipeline stub
-# Add stages later with `dvc stage add`
+stages:
+
+  # ── Étape 1 : extraction de l'archive NuScenes ──────────────────────────────
+  extract:
+    cmd: python -m src.pipeline --stage extract
+    deps:
+      - data/raw/v1.0-mini.tgz
+      - src/ingestion/nuscenes.py
+    outs:
+      - data/interim/nusc_data
+
+  # ── Étape 2 : fenêtrage / alignement → tenseurs ─────────────────────────────
+  windowing:
+    cmd: python -m src.pipeline --stage windowing
+    deps:
+      - data/interim/nusc_data
+      - src/alignment/windowing.py
+      - src/preprocessing/utils.py
+      - src/ingestion/nuscenes.py
+      - configs/params.yaml
+    params:
+      - configs/params.yaml:
+          - HZ
+          - HIST_S
+          - FUT_S
+          - FRAME_STRIDE
+          - MAX_GAP_S
+          - MAX_SPEED
+          - MAX_ACC
+          - CAMERA
+          - VAL_SCENES
+          - SENSOR_COLS
+    outs:
+      - data/processed/sens.npy
+      - data/processed/fut.npy
+      - data/processed/train_mask.npy
+      - data/processed/norm.json
+    metrics:
+      - data/processed/stats.json:
+          cache: false
