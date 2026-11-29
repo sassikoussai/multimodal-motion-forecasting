@@ -38,3 +38,104 @@ stages:
     metrics:
       - data/processed/stats.json:
           cache: false
+
+  # ── Étape 3 : entraînement baseline unimodal capteurs ───────────────────────
+  train_unimodal_sensor:
+    cmd: python -m src.train --model unimodal_sensor
+    deps:
+      - data/processed/sens.npy
+      - data/processed/fut.npy
+      - data/processed/train_mask.npy
+      - data/processed/norm.json
+      - src/train.py
+      - src/models/encoders/sensor_encoder.py
+      - src/models/heads/regression_head.py
+      - src/models/unimodal.py
+      - configs/model.yaml
+    params:
+      - configs/model.yaml:
+          - embed_dim
+          - horizon
+          - train
+    outs:
+      - models/model_unimodal_sensor.pt
+
+  # ── Étape 4 : entraînement baseline unimodal trajectoire ────────────────────
+  train_unimodal_traj:
+    cmd: python -m src.train --model unimodal_traj
+    deps:
+      - data/processed/sens.npy
+      - data/processed/fut.npy
+      - data/processed/train_mask.npy
+      - data/processed/norm.json
+      - src/train.py
+      - src/models/encoders/traj_encoder.py
+      - src/models/heads/regression_head.py
+      - src/models/unimodal.py
+      - configs/model.yaml
+    params:
+      - configs/model.yaml:
+          - embed_dim
+          - horizon
+          - train
+    outs:
+      - models/model_unimodal_traj.pt
+
+  # ── Étape 5 : entraînement fusion simple (concat) ───────────────────────────
+  train_concat:
+    cmd: python -m src.train --model concat
+    deps:
+      - data/processed/sens.npy
+      - data/processed/fut.npy
+      - data/processed/train_mask.npy
+      - data/processed/norm.json
+      - src/train.py
+      - src/models/fusion/concat.py
+      - src/models/multimodal.py
+      - configs/model.yaml
+    params:
+      - configs/model.yaml:
+          - embed_dim
+          - horizon
+          - fusion
+          - train
+    outs:
+      - models/model_concat.pt
+
+  # ── Étape 6 : entraînement fusion cross-attention (retenue) ─────────────────
+  train_fusion:
+    cmd: python -m src.train --model fusion
+    deps:
+      - data/processed/sens.npy
+      - data/processed/fut.npy
+      - data/processed/train_mask.npy
+      - data/processed/norm.json
+      - src/train.py
+      - src/models/fusion/cross_attention.py
+      - src/models/multimodal.py
+      - configs/model.yaml
+    params:
+      - configs/model.yaml:
+          - embed_dim
+          - horizon
+          - fusion
+          - train
+    outs:
+      - models/model_fusion.pt
+
+  # ── Étape 7 : évaluation finale de tous les modèles ─────────────────────────
+  evaluate:
+    cmd: python -m src.evaluate
+    deps:
+      - models/model_unimodal_sensor.pt
+      - models/model_unimodal_traj.pt
+      - models/model_concat.pt
+      - models/model_fusion.pt
+      - data/processed/sens.npy
+      - data/processed/fut.npy
+      - data/processed/train_mask.npy
+      - src/evaluate.py
+      - configs/model.yaml
+    metrics:
+      - reports/metrics.json:
+          cache: false

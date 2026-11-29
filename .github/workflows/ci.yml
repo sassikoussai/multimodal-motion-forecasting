@@ -35,3 +35,38 @@ jobs:
       # donc on exclut le marker requires_data.
       - name: Run unit tests (sans données)
         run: pytest -v -m "not requires_data"
+
+      # ── Smoke test entraînement ─────────────────────────────────────────────
+      # 2 époques sur données synthétiques — détecte les régressions de code
+      # sans avoir besoin des données NuScenes réelles.
+      - name: Generate synthetic data for smoke test
+        run: |
+          python - <<'EOF'
+          import numpy as np, json, os
+          os.makedirs("data/processed", exist_ok=True)
+          N = 100
+          np.save("data/processed/sens.npy",       np.random.randn(N, 20, 7).astype("float32"))
+          np.save("data/processed/fut.npy",        np.random.randn(N, 30, 2).astype("float32"))
+          mask = [True]*80 + [False]*20
+          np.save("data/processed/train_mask.npy", np.array(mask))
+          with open("data/processed/norm.json", "w") as f:
+              json.dump({"mean": [0.0]*7, "std": [1.0]*7}, f)
+          os.makedirs("models", exist_ok=True)
+          os.makedirs("reports", exist_ok=True)
+          print("Données synthétiques créées.")
+          EOF
+
+      - name: Smoke test — unimodal_sensor
+        run: python -m src.train --model unimodal_sensor --smoke-test
+
+      - name: Smoke test — unimodal_traj
+        run: python -m src.train --model unimodal_traj --smoke-test
+
+      - name: Smoke test — concat fusion
+        run: python -m src.train --model concat --smoke-test
+
+      - name: Smoke test — cross-attention fusion
+        run: python -m src.train --model fusion --smoke-test
+
+      - name: Smoke test — evaluate all models
+        run: python -m src.evaluate
