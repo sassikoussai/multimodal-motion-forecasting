@@ -1,0 +1,42 @@
+{
+  "selected_model": "fusion",
+  "comparison": {
+    "unimodal_sensor": {
+      "ade_mean": 1.251934790611267,
+      "ade_std": 0.21055093032331154,
+      "fde_mean": 2.268571877479553,
+      "latency_p50_ms": 0.2733999863266945,
+      "latency_p95_ms": 0.4513300023972988,
+      "size_mb": 0.2594,
+      "n_params": 66876
+    },
+    "unimodal_traj": {
+      "ade_mean": 1.380865716934204,
+      "ade_std": 0.5210514249794311,
+      "fde_mean": 3.3203381061553956,
+      "latency_p50_ms": 0.12260000221431255,
+      "latency_p95_ms": 0.17464499105699358,
+      "size_mb": 0.1379,
+      "n_params": 35196
+    },
+    "concat": {
+      "ade_mean": 1.163363230228424,
+      "ade_std": 0.20006687185244296,
+      "fde_mean": 2.6133155107498167,
+      "latency_p50_ms": 0.44234999222680926,
+      "latency_p95_ms": 0.7347550039412453,
+      "size_mb": 1.587,
+      "n_params": 414460
+    },
+    "fusion": {
+      "ade_mean": 1.3822081089019775,
+      "ade_std": 0.13021463567453426,
+      "fde_mean": 2.6669275999069213,
+      "latency_p50_ms": 1.3407499936874956,
+      "latency_p95_ms": 2.4803500244161114,
+      "size_mb": 0.4502,
+      "n_params": 115452
+    }
+  },
+  "final_checkpoint": "models/model_final.pt"
+}

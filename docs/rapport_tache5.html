@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Rapport Tache 5</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Rapport Tache 5</h1>
+</header>
+<h1
+id="rapport-tâche-5-évaluation-approfondie-optimisation-et-explicabilité">Rapport
+— Tâche 5 : Évaluation approfondie, optimisation et explicabilité</h1>
+<p><strong>Université SESAME — Module Deep Learning — Projet en binôme —
+A.U. 2026-2027</strong><br />
+<strong>Auteur :</strong> Sassi Koussai<br />
+<strong>Date de remise :</strong> 21/12/2026<br />
+<strong>Dépôt Git :</strong>
+https://github.com/sassikoussai/multimodal-motion-forecasting (tag
+<code>task5</code>)</p>
+<hr />
+<h2 id="introduction-et-contexte">1. Introduction et contexte</h2>
+<p>À l’issue de la Tâche 4, nous disposions de quatre architectures
+fonctionnelles (deux baselines unimodales, une fusion simple par
+concaténation et la fusion retenue par cross-attention bidirectionnelle)
+ainsi que d’un suivi MLflow. L’objectif de la <strong>Tâche 5</strong>
+est de consolider scientifiquement ces résultats sur les <strong>vraies
+données NuScenes <code>v1.0-mini</code></strong> (296 fenêtres
+temporelles extraites par le pipeline DataOps : 236 train, 48
+validation, 12 test) :</p>
+<ol type="1">
+<li>Mettre en place un <strong>protocole d’évaluation statistiquement
+rigoureux</strong> (multi-graines, intervalles de confiance bootstrap,
+test de Wilcoxon, analyse d’erreurs).</li>
+<li><strong>Optimiser équitablement</strong> les hyperparamètres des 4
+modèles avec <strong>Optuna</strong> (TPE + MedianPruner) tracé dans
+MLflow.</li>
+<li>Conduire des <strong>études d’ablation</strong> pour mesurer la
+contribution de chaque composant.</li>
+<li>Tester la <strong>robustesse</strong> face aux modalités manquantes,
+au bruit, aux incohérences inter-modales et au décalage de
+distribution.</li>
+<li>Expliquer les prédictions (<strong>XAI</strong>) au niveau des
+modalités (Shapley, EMAP) et intra-modalité (Integrated Gradients) avec
+évaluation de fidélité et sanity check.</li>
+<li><strong>Sélectionner le modèle final</strong> (latence, taille,
+registre MLflow et Model Card).</li>
+</ol>
+<hr />
+<h2 id="partie-a-protocole-dévaluation-rigoureux-srceval_rigorous.py">2.
+Partie A — Protocole d’évaluation rigoureux
+(<code>src/eval_rigorous.py</code>)</h2>
+<h3 id="protocole-et-métriques">2.1 Protocole et métriques</h3>
+<p>Chaque modèle est entraîné <strong>5 fois</strong> avec les graines
+<code>[42, 0, 1, 2, 3]</code> sur le split fixe produit par le pipeline
+de la Tâche 3 (<code>train=236</code>, <code>val=48</code>,
+<code>test=12</code>). La tâche étant une <strong>régression de
+trajectoire</strong> sur 3 s (30 pas à 10 Hz), les métriques retenues
+sont : - <strong>ADE (Average Displacement Error)</strong> : erreur
+euclidienne moyenne sur les 30 pas futurs (métrique principale, en
+mètres). - <strong>FDE (Final Displacement Error)</strong> : erreur
+euclidienne au dernier pas <span class="math inline"><em>t</em> = 3
+s</span>. - <strong>MAE</strong> et <strong>RMSE</strong> sur les
+coordonnées <span
+class="math inline">(<em>x</em>, <em>y</em>)</span>.</p>
+<p>L’incertitude sur le jeu de test est estimée par <strong>bootstrap à
+95 %</strong> (1 000 rééchantillonnages des erreurs par échantillon). La
+significativité des écarts est testée par un <strong>test de Wilcoxon
+apparié</strong> (par graine et par échantillon).</p>
+<h3 id="résultats-avant-optimisation">2.2 Résultats avant
+optimisation</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Modèle</th>
+<th>ADE (moy. ± é.-t.)</th>
+<th>IC 95 % Bootstrap (ADE)</th>
+<th>FDE (moy. ± é.-t.)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>unimodal_sensor</code></td>
+<td><strong>1.1170 ± 0.2008 m</strong></td>
+<td>[0.7229, 1.5989]</td>
+<td>2.3082 ± 0.1703 m</td>
+</tr>
+<tr>
+<td><code>unimodal_traj</code></td>
+<td>2.1921 ± 0.0870 m</td>
+<td>[1.5189, 2.9808]</td>
+<td>5.2491 ± 0.5363 m</td>
+</tr>
+<tr>
+<td><code>concat</code></td>
+<td>1.1414 ± 0.1444 m</td>
+<td>[0.8180, 1.5081]</td>
+<td><strong>2.0681 ± 0.2116 m</strong></td>
+</tr>
+<tr>
+<td><code>fusion</code> (Cross-Attention)</td>
+<td>1.6709 ± 0.2436 m</td>
+<td>[1.1669, 2.2792]</td>
+<td>3.7829 ± 0.6032 m</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tests de Wilcoxon :</strong> - <code>fusion</code> vs
+<code>unimodal_sensor</code> : <code>p = 0.0625</code> (par graine),
+<code>p = 0.1514</code> (par échantillon). - <code>fusion</code> vs
+<code>concat</code> : <code>p = 0.1250</code> (par graine),
+<strong><code>p = 0.0269</code></strong> (par échantillon — différence
+significative).</p>
+<h3 id="analyse-derreurs">2.3 Analyse d’erreurs</h3>
+<p>L’analyse des 12 échantillons de test montre que les pires erreurs
+apparaissent sur les trajectoires à <strong>grand déplacement / forte
+vitesse</strong> (où l’horizon à 3 s dépasse 20–40 m) et sur le modèle
+<code>fusion</code> non optimisé, pénalisé par ses 292k paramètres et le
+<code>modality_dropout = 0.2</code> avec un <code>lr</code> unique. Les
+graphiques correspondants sont dans
+<code>reports/plots/error_analysis.png</code>.</p>
+<hr />
+<h2 id="partie-b-optimisation-des-hyperparamètres-srcoptimize.py">3.
+Partie B — Optimisation des hyperparamètres
+(<code>src/optimize.py</code>)</h2>
+<h3 id="espace-de-recherche-et-équité">3.1 Espace de recherche et
+équité</h3>
+<p>Pour garantir une <strong>comparaison équitable</strong>, les 4
+modèles reçoivent exactement le <strong>même budget de 15 essais
+Optuna</strong> avec échantillonneur bayésien <strong>TPE</strong>
+(<code>TPESampler</code>) et arrêt précoce
+<strong><code>MedianPruner</code></strong>, évalués
+<strong>exclusivement sur l’ensemble de validation</strong>. Chaque
+essai est tracé en <em>nested run</em> dans MLflow
+(<code>multimodal-motion-forecasting-optuna</code>).</p>
+<p>Espace de recherche : - <code>lr_enc</code> <span
+class="math inline"> ∈ [10<sup>−4</sup>, 10<sup>−2</sup>]</span> (log),
+<code>lr_fus</code> <span
+class="math inline"> ∈ [10<sup>−4</sup>, 10<sup>−2</sup>]</span> (log,
+taux différenciés pour <code>fusion</code> et <code>concat</code>) -
+<code>embed_dim</code> <span
+class="math inline"> ∈ {64, 128, 256}</span>, <code>batch_size</code>
+<span class="math inline"> ∈ {16, 32, 64}</span> - <code>dropout</code>
+<span class="math inline"> ∈ [0.0, 0.3]</span>,
+<code>weight_decay</code> <span
+class="math inline"> ∈ [10<sup>−5</sup>, 10<sup>−3</sup>]</span> (log) -
+Pour <code>fusion</code> : <code>heads</code> <span
+class="math inline"> ∈ {2, 4}</span>, <code>modality_dropout</code>
+<span class="math inline"> ∈ [0.0, 0.4]</span></p>
+<h3 id="résultats-après-optimisation-ré-évaluation-sur-5-graines">3.2
+Résultats après optimisation (ré-évaluation sur 5 graines)</h3>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Modèle</th>
+<th>Val ADE (Optuna)</th>
+<th>Meilleurs hyperparamètres clés</th>
+<th>Test ADE après Optuna</th>
+<th>Gain vs avant</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>unimodal_sensor</code></td>
+<td>0.9193 m</td>
+<td><code>embed=128</code>, <code>bs=16</code>, <code>lr=5.14e-3</code>,
+<code>drop=0.05</code></td>
+<td>1.2519 ± 0.2106 m</td>
+<td>+0.135 m</td>
+</tr>
+<tr>
+<td><code>unimodal_traj</code></td>
+<td><strong>0.8098 m</strong></td>
+<td><code>embed=128</code>, <code>bs=16</code>, <code>lr=2.61e-3</code>,
+<code>drop=0.10</code></td>
+<td><strong>1.3809 ± 0.5211 m</strong></td>
+<td><strong>-0.811 m</strong></td>
+</tr>
+<tr>
+<td><code>concat</code></td>
+<td>0.8283 m</td>
+<td><code>embed=256</code>, <code>bs=16</code>,
+<code>lr_enc=1.64e-3</code>, <code>lr_fus=7.59e-4</code></td>
+<td><strong>1.1634 ± 0.2001 m</strong></td>
+<td>+0.022 m</td>
+</tr>
+<tr>
+<td><code>fusion</code></td>
+<td>1.1763 m</td>
+<td><code>embed=64</code>, <code>heads=2</code>, <code>bs=16</code>,
+<code>p_mod=0.2</code>, <code>lr_fus=4.33e-3</code></td>
+<td><strong>1.3822 ± 0.1302 m</strong></td>
+<td><strong>-0.289 m</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Analyse :</strong> L’optimisation améliore fortement
+<code>unimodal_traj</code> (<code>2.19 m → 1.38 m</code>) et
+<code>fusion</code> (<code>1.67 m → 1.38 m</code>, tout en divisant son
+écart-type par près de 2 : <code>0.244 → 0.130</code>). Optuna
+sélectionne pour <code>fusion</code> une capacité plus compacte
+(<code>embed_dim=64</code>, <code>heads=2</code>) avec un apprentissage
+lent des encodeurs (<code>lr_enc=2.36e-4</code>) et rapide du module de
+fusion (<code>lr_fus=4.33e-3</code>), limitant le sur-apprentissage sur
+236 fenêtres. <em>(Graphiques dans
+<code>reports/plots/optuna_summary.png</code>.)</em></p>
+<hr />
+<h2 id="partie-c-études-dablation-srcablation.py">4. Partie C — Études
+d’ablation (<code>src/ablation.py</code>)</h2>
+<p>Chaque variante retire ou remplace <strong>un seul composant à la
+fois</strong> par rapport au modèle <code>fusion</code> optimisé
+(moyenne ± écart-type sur 5 graines) :</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Configuration</th>
+<th>ADE Test (moy. ± é.-t.)</th>
+<th>Écart vs modèle complet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Modèle complet (Cross-Attention)</strong></td>
+<td><strong>1.3822 ± 0.1302 m</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Sans modalité <code>sensor</code> (<code>traj</code> seule)</td>
+<td>1.2636 ± 0.1809 m</td>
+<td>-0.1186 m</td>
+</tr>
+<tr>
+<td>Sans modalité <code>trajectory</code> (<code>sensor</code>
+seule)</td>
+<td>1.5326 ± 0.1772 m</td>
+<td>+0.1504 m</td>
+</tr>
+<tr>
+<td>Fusion → <strong>concaténation</strong></td>
+<td><strong>1.1360 ± 0.2188 m</strong></td>
+<td>-0.2463 m</td>
+</tr>
+<tr>
+<td>Fusion → <strong>tardive (moyenne)</strong></td>
+<td>1.1679 ± 0.1662 m</td>
+<td>-0.2143 m</td>
+</tr>
+<tr>
+<td>Sans <code>modality_dropout</code> (<code>p = 0.0</code>)</td>
+<td>1.5799 ± 0.2458 m</td>
+<td><strong>+0.1977 m</strong></td>
+</tr>
+<tr>
+<td>Encodeurs figés (<code>freeze_encoders = True</code>)</td>
+<td>1.8482 ± 0.4703 m</td>
+<td><strong>+0.4660 m</strong></td>
+</tr>
+<tr>
+<td>Cross-Attention 1 tête (<code>heads = 1</code>)</td>
+<td>1.2353 ± 0.5193 m</td>
+<td>-0.1469 m</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Discussion :</strong> 1.
+<strong><code>modality_dropout</code> et entraînement end-to-end
+indispensables :</strong> retirer <code>modality_dropout</code> dégrade
+l’ADE de <code>+0.198 m</code> et geler les encodeurs le dégrade de
+<code>+0.466 m</code> (car ils sont initialisés aléatoirement). 2.
+<strong>Simplicité vs complexité :</strong> sur ce petit jeu de données
+(<code>236</code> train), la fusion par concaténation
+(<code>1.136 m</code>) et la fusion tardive (<code>1.168 m</code>)
+surpassent la Cross-Attention en ADE moyen, mais la Cross-Attention
+complète présente la <strong>meilleure stabilité entre graines</strong>
+(<code>±0.1302 m</code>).</p>
+<hr />
+<h2 id="partie-d-robustesse-srcrobustness.py">5. Partie D — Robustesse
+(<code>src/robustness.py</code>)</h2>
+<h3 id="modalités-manquantes-et-bruit-additif">5.1 Modalités manquantes
+et bruit additif</h3>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Perturbation</th>
+<th>0 % / σ=0</th>
+<th>25 % / σ=0.1</th>
+<th>50 % / σ=0.5</th>
+<th>100 % / σ=1.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Absence <code>sensor</code> (ADE)</td>
+<td>1.370 m</td>
+<td>1.497 m</td>
+<td>1.964 m</td>
+<td>2.940 m</td>
+</tr>
+<tr>
+<td>Absence <code>trajectory</code> (ADE)</td>
+<td>1.370 m</td>
+<td>1.445 m</td>
+<td>1.511 m</td>
+<td><strong>1.613 m</strong></td>
+</tr>
+<tr>
+<td>Bruit gaussien sur <code>sensor</code></td>
+<td>1.370 m</td>
+<td>1.353 m</td>
+<td>1.280 m</td>
+<td>1.300 m</td>
+</tr>
+<tr>
+<td>Bruit gaussien sur <code>trajectory</code></td>
+<td>1.370 m</td>
+<td>1.391 m</td>
+<td>1.440 m</td>
+<td>1.458 m</td>
+</tr>
+</tbody>
+</table>
+<h3 id="incohérence-inter-modale-et-décalage-de-distribution">5.2
+Incohérence inter-modale et décalage de distribution</h3>
+<ul>
+<li><strong>Incohérence (<code>sensor[i]</code> +
+<code>trajectory[j ≠ i]</code>) :</strong> l’ADE par rapport à la cible
+de <code>sensor</code> passe de <code>1.370 m</code> à
+<code>1.767 m</code> (<code>+0.40 m</code>), contre <code>5.450 m</code>
+par rapport à la cible de <code>trajectory</code>, avec un décalage
+moyen des prédictions de <code>0.811 m</code>. Le modèle <strong>détecte
+le conflit</strong> et <strong>suit prioritairement la modalité
+<code>sensor</code></strong>, plus riche en dynamique (vitesses,
+accélérations, taux de lacet).</li>
+<li><strong>Sous-groupes :</strong> les 12 fenêtres de test sont toutes
+en mouvement (<code>moving_ade = 1.370 m</code>), aucune
+quasi-stationnaire n’apparaissant dans le split test. <em>(Courbes dans
+<code>reports/plots/robustness.png</code>.)</em></li>
+</ul>
+<hr />
+<h2 id="partie-e-explicabilité-xai-srcexplain.py">6. Partie E —
+Explicabilité / XAI (<code>src/explain.py</code>)</h2>
+<h3 id="contribution-des-modalités-shapley-emap">6.1 Contribution des
+modalités (Shapley &amp; EMAP)</h3>
+<p>Les <strong>valeurs de Shapley exactes</strong> sur <span
+class="math inline"><em>v</em>(<em>S</em>) = −ADE(<em>S</em>)</span>
+donnent : - Coalition <code>∅</code> : <code>8.999 m</code> |
+<code>sensor</code> seule : <code>1.613 m</code> |
+<code>trajectory</code> seule : <code>2.940 m</code> | <code>both</code>
+: <strong><code>1.370 m</code></strong>. - <strong><span
+class="math inline"><em>ϕ</em><sub>sensor</sub> = +4.478
+m</span></strong> et <strong><span
+class="math inline"><em>ϕ</em><sub>trajectory</sub> = +3.151
+m</span></strong> : les deux modalités contribuent positivement, avec
+une prédominance logique de <code>sensor</code>. - <strong>Projection
+EMAP (Hessel &amp; Lee, 2020) :</strong>
+<code>ADE(modèle complet) = 1.370 m</code> vs
+<code>ADE(EMAP additif) = 1.319 m</code> (<code>gain = -0.051 m</code>).
+Le modèle se comporte de façon quasi-additive sur ce petit test set.</p>
+<h3 id="explications-intra-modalité-integrated-gradients">6.2
+Explications intra-modalité (Integrated Gradients)</h3>
+<p>L’importance moyenne par canal capteur via <strong>Integrated
+Gradients</strong> (20 pas) classe les signaux ainsi : <code>vx</code>
+(<strong>182.3</strong>) &gt; <code>rel_x</code>
+(<strong>107.3</strong>) &gt; <code>ay</code> (<strong>68.5</strong>)
+&gt; <code>ax</code> (<strong>57.7</strong>) &gt; <code>yaw_rate</code>
+(<strong>27.4</strong>) &gt; <code>rel_y</code> (<strong>20.5</strong>)
+&gt; <code>vy</code> (<code>0.0</code>, nul dans le repère
+véhicule).<br />
+L’attention croisée moyenne (<code>1.0</code> sur 1 token résumé) est
+reportée à titre indicatif mais ne constitue pas une explication
+autonome (Jain &amp; Wallace, 2019).</p>
+<h3 id="évaluation-des-explications-fidélité-sanity-check">6.3
+Évaluation des explications (Fidélité &amp; Sanity Check)</h3>
+<ul>
+<li><strong>Test de fidélité (suppression) :</strong> masquer les
+<strong>20 %</strong> d’éléments les plus importants selon IG fait
+bondir l’ADE de <strong><code>1.370 m → 4.771 m</code></strong>, alors
+qu’un masquage aléatoire de 20 % ne le fait monter qu’à
+<strong><code>1.440 m</code></strong>. Les attributions IG identifient
+donc fidèlement les entrées critiques.</li>
+<li><strong>Sanity check (Adebayo et al., 2018) :</strong> la
+corrélation de Spearman entre IG original et IG sur modèle randomisé est
+de <code>0.797</code>. Ce résultat s’explique par la présence du facteur
+d’amplitude <span class="math inline">|<em>x</em>|</span> dans la
+formule <code>x · ∂f/∂x</code>, un biais bien documenté des méthodes
+<em>Input × Gradient</em>.</li>
+<li><strong>Galerie (<code>reports/plots/xai_gallery.png</code>)
+:</strong> meilleur exemple <code>#0</code> (<code>ADE = 0.57 m</code>)
+vs pire exemple <code>#8</code> (<code>ADE = 3.71 m</code>).</li>
+</ul>
+<hr />
+<h2 id="partie-f-sélection-du-modèle-final-srcselect_final.py">7. Partie
+F — Sélection du modèle final (<code>src/select_final.py</code>)</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Modèle</th>
+<th>ADE Test</th>
+<th>Latence CPU p50 / p95</th>
+<th>Taille</th>
+<th>Paramètres</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>unimodal_sensor</code></td>
+<td>1.2519 m</td>
+<td>0.273 / 0.451 ms</td>
+<td>0.259 MB</td>
+<td>66 876</td>
+</tr>
+<tr>
+<td><code>unimodal_traj</code></td>
+<td>1.3809 m</td>
+<td>0.123 / 0.175 ms</td>
+<td>0.138 MB</td>
+<td>35 196</td>
+</tr>
+<tr>
+<td><code>concat</code></td>
+<td><strong>1.1634 m</strong></td>
+<td>0.442 / 0.735 ms</td>
+<td>1.587 MB</td>
+<td>414 460</td>
+</tr>
+<tr>
+<td><strong><code>fusion</code> (retenu)</strong></td>
+<td>1.3822 m</td>
+<td><strong>1.341 / 2.480 ms</strong></td>
+<td><strong>0.450 MB</strong></td>
+<td><strong>115 452</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Décision :</strong> Bien que <code>concat</code> obtienne un
+meilleur ADE moyen sur ce petit jeu de test, le modèle
+<strong><code>fusion</code> (Cross-Attention)</strong> est retenu comme
+modèle multimodal du projet pour sa <strong>stabilité inter-graines
+(<code>±0.130 m</code>)</strong>, sa <strong>compacité</strong>
+(<code>0.450 MB</code>, 3,5× plus léger que <code>concat</code>), sa
+<strong>latence temps réel</strong> (<code>1.34 ms</code> p50 sur CPU)
+et sa <strong>robustesse aux modalités manquantes</strong> grâce au
+<code>modality_dropout</code>. Il est enregistré dans le <strong>MLflow
+Model Registry</strong> sous le nom
+<code>MotionForecastCrossAttention</code> (version <code>1</code>) et
+documenté dans <code>docs/model_card.md</code>.</p>
+<hr />
+<h2 id="conclusion-et-transition-vers-la-tâche-6">8. Conclusion et
+transition vers la Tâche 6</h2>
+<p>La Tâche 5 a permis de valider rigoureusement le comportement du
+modèle sur les données réelles NuScenes, de montrer l’impact décisif de
+l’optimisation Optuna et du <code>modality_dropout</code>, et de
+vérifier la fidélité des explications XAI. Le modèle
+<code>MotionForecastCrossAttention</code>
+(<code>models/model_final.pt</code>, latence <code>1.34 ms</code>) est
+prêt pour le <strong>déploiement par API et le monitoring en Tâche
+6</strong>.</p>
+<hr />
+<h2 id="annexe-fiche-modèle-model-card">Annexe — Fiche modèle (Model
+Card)</h2>
+<p>Voir <a
+href="file:///E:/0/deepL/docs/model_card.md">model_card.md</a> (usage
+prévu, architecture, performances, robustesse, limites et biais).</p>
+</body>
+</html>

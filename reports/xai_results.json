@@ -1,0 +1,75 @@
+{
+  "elapsed_s": 12.49,
+  "e1_modality_contributions": {
+    "coalition_ade": {
+      "none": 8.999451637268066,
+      "sensor_only": 1.6133310794830322,
+      "traj_only": 2.9397644996643066,
+      "both": 1.370132327079773
+    },
+    "shapley_values": {
+      "sensor": 4.477876365184784,
+      "trajectory": 3.1514429450035095
+    },
+    "emap_interaction": {
+      "ade_full_model": 1.370132327079773,
+      "ade_emap_additive": 1.3186532258987427,
+      "interaction_gain_m": -0.05147910118103027
+    },
+    "subgroups": {
+      "moving": {
+        "count": 12,
+        "phi_sensor": 4.477876663208008,
+        "phi_traj": 3.1514426469802856,
+        "ade_full": 1.370132327079773
+      }
+    }
+  },
+  "e2_sensor_channel_importance": {
+    "rel_x": 107.28628540039062,
+    "rel_y": 20.547283172607422,
+    "vx": 182.33505249023438,
+    "vy": 0.0,
+    "ax": 57.65885925292969,
+    "ay": 68.5069808959961,
+    "yaw_rate": 27.41226577758789
+  },
+  "e2_cross_attention": {
+    "sensor_to_traj_mean_weight": 1.0,
+    "traj_to_sensor_mean_weight": 1.0,
+    "note": "Attention moyenne sur 1 token r\u00e9sum\u00e9 ; \u00e0 interpr\u00e9ter avec prudence (Jain & Wallace, 2019)."
+  },
+  "e3_fidelity_deletion": {
+    "ratios": [
+      0.0,
+      0.2,
+      0.4,
+      0.6,
+      0.8
+    ],
+    "ade_ig_deletion": [
+      1.370132327079773,
+      4.77098274230957,
+      6.523412227630615,
+      6.806174278259277,
+      7.140336036682129
+    ],
+    "ade_random_deletion": [
+      1.370132327079773,
+      1.4403537511825562,
+      2.277071952819824,
+      3.708822250366211,
+      5.342927932739258
+    ]
+  },
+  "e3_sanity_check": {
+    "spearman_corr_orig_vs_randomized": 0.797333601567658,
+    "p_value": 0.0
+  },
+  "gallery_examples": {
+    "best_idx": 0,
+    "best_ade": 0.5686906576156616,
+    "worst_idx": 8,
+    "worst_ade": 3.713855743408203
+  }
+}

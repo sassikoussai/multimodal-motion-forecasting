@@ -139,3 +139,81 @@ stages:
     metrics:
       - reports/metrics.json:
           cache: false
+
+  # ── Étape 8 (T5-A) : évaluation rigoureuse 5 graines ────────────────────────
+  eval_rigorous:
+    cmd: python -m src.eval_rigorous
+    deps:
+      - data/processed/sens.npy
+      - data/processed/fut.npy
+      - data/processed/train_mask.npy
+      - src/eval_rigorous.py
+      - src/models/multimodal.py
+    metrics:
+      - reports/eval_rigorous.json:
+          cache: false
+    plots:
+      - reports/plots/error_analysis.png
+
+  # ── Étape 9 (T5-B) : optimisation Optuna ────────────────────────────────────
+  optimize:
+    cmd: python -m src.optimize
+    deps:
+      - data/processed/sens.npy
+      - data/processed/fut.npy
+      - data/processed/train_mask.npy
+      - src/optimize.py
+    metrics:
+      - reports/optuna_results.json:
+          cache: false
+    plots:
+      - reports/plots/optuna_summary.png
+
+  # ── Étape 10 (T5-C) : études d'ablation ─────────────────────────────────────
+  ablation:
+    cmd: python -m src.ablation
+    deps:
+      - reports/optuna_results.json
+      - src/ablation.py
+    metrics:
+      - reports/ablation_results.json:
+          cache: false
+    plots:
+      - reports/plots/ablation.png
+
+  # ── Étape 11 (T5-D) : robustesse ────────────────────────────────────────────
+  robustness:
+    cmd: python -m src.robustness
+    deps:
+      - reports/optuna_results.json
+      - src/robustness.py
+    metrics:
+      - reports/robustness_results.json:
+          cache: false
+    plots:
+      - reports/plots/robustness.png
+
+  # ── Étape 12 (T5-E) : explicabilité XAI ─────────────────────────────────────
+  explain:
+    cmd: python -m src.explain
+    deps:
+      - reports/optuna_results.json
+      - src/explain.py
+    metrics:
+      - reports/xai_results.json:
+          cache: false
+    plots:
+      - reports/plots/xai_summary.png
+      - reports/plots/xai_gallery.png
+
+  # ── Étape 13 (T5-F) : sélection finale & registre MLflow ────────────────────
+  select_final:
+    cmd: python -m src.select_final
+    deps:
+      - reports/optuna_results.json
+      - src/select_final.py
+    outs:
+      - models/model_final.pt
+    metrics:
+      - reports/final_selection.json:
+          cache: false
