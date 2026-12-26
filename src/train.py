@@ -20,7 +20,6 @@ import math
 import os
 import random
 import time
-import sys
 
 import numpy as np
 import torch
@@ -151,7 +150,6 @@ def run_epoch(model, loader, optimizer, criterion, device, train: bool):
             all_pred.append(pred[:, :h].detach().cpu())
             all_target.append(y[:, :h].detach().cpu())
 
-    n = sum(len(b["y"]) for b in [])  # évite recalcul
     avg_loss = total_loss / max(len(loader.dataset), 1)
     preds   = torch.cat(all_pred)
     targets = torch.cat(all_target)
@@ -191,7 +189,6 @@ def train(model_name: str = "fusion",
 
     if smoke_test:
         # Sous-ensemble minimal pour le CI
-        from torch.utils.data import Subset
         train_loader.dataset.__class__  # juste pour vérifier
         # On raccourcit en limitant les itérations via un wrapper léger
         pass

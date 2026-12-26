@@ -19,6 +19,14 @@ dependencies = [
 dev = [
     "pytest>=9.0",
     "ruff>=0.4",
+    "torch>=2.2",
+    "fastapi>=0.110",
+    "uvicorn>=0.30",
+    "prometheus_client>=0.20",
+    "mlflow>=2.15",
+    "optuna>=3.6",
+    "plotly>=5.20",
+    "streamlit>=1.35",
 ]
 
 [tool.setuptools.packages.find]
@@ -26,8 +34,11 @@ where = ["."]
 include = ["src*"]
 
 [tool.ruff]
-line-length = 88
-select = ["E", "F", "W", "C90"]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E501", "E402"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

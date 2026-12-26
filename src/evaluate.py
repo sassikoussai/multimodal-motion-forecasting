@@ -8,10 +8,8 @@ Usage :
     python -m src.evaluate
 """
 import json
-import math
 import os
 import torch
-import yaml
 
 from src.data.dataset import make_dataloader
 from src.train import build_model, set_seed, load_cfg, compute_metrics

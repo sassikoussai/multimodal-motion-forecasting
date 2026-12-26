@@ -66,7 +66,7 @@ def make_windows(
 
     # Apply stride before any filtering, as notebook does
     for frame in cam_frames[::stride]:
-        tok, tc, fn = frame["token"], frame["timestamp"], frame["filename"]
+        _tok, tc, _fn = frame["token"], frame["timestamp"], frame["filename"]
         # Past and future timestamps (seconds)
         th = tc + np.arange(-(H - 1), 1) / cfg["HZ"]
         tf = tc + np.arange(1, F + 1) / cfg["HZ"]

@@ -26,7 +26,7 @@ import json
 import os
 import time
 from copy import deepcopy
-from typing import Dict, List
+from typing import Dict
 
 import matplotlib
 matplotlib.use("Agg")

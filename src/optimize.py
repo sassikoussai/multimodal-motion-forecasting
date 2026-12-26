@@ -33,7 +33,7 @@ import torch
 import torch.nn as nn
 
 from src.data.dataset import make_dataloader
-from src.eval_rigorous import SEEDS, bootstrap_ci, safe_wilcoxon, train_single_seed
+from src.eval_rigorous import SEEDS, bootstrap_ci, safe_wilcoxon
 from src.models.encoders.sensor_encoder import SensorEncoder
 from src.models.encoders.traj_encoder import TrajEncoder
 from src.models.fusion.concat import ConcatFusion

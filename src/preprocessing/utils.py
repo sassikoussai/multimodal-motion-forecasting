@@ -7,7 +7,6 @@ All functions are pure and driven exclusively by the parameters loaded from
 
 import numpy as np
 from scipy.interpolate import interp1d
-from scipy.spatial.transform import Rotation as R
 
 def build_interpolators(t, pos, yaw, vel, acc, rot_rate):
     """Return interpolation callables for all CAN‑bus signals.

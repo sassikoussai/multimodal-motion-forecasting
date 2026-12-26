@@ -121,8 +121,6 @@ def export_torchscript(out_path: str = TORCHSCRIPT_PATH) -> dict:
     wrapper = TorchScriptInferenceWrapper(model).eval()
     ex_s = torch.randn(1, 20, 7)
     ex_t = torch.randn(1, 20, 2)
-    ex_hs = torch.tensor([True])
-    ex_ht = torch.tensor([True])
 
     scripted = torch.jit.script(wrapper)
     scripted.save(out_path)

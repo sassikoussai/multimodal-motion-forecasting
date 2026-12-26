@@ -72,7 +72,7 @@ def main():
                 "test_ade": challenger_metrics["ade"],
                 "test_fde": challenger_metrics["fde"],
             })
-            info = mlflow.pytorch.log_model(
+            mlflow.pytorch.log_model(
                 challenger_model,
                 name="model",
                 registered_model_name=MODEL_NAME,

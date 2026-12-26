@@ -8,7 +8,6 @@ Tests de la Partie A (Tâche 6) :
 """
 
 import os
-import numpy as np
 import pytest
 import torch
 

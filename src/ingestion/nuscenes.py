@@ -41,7 +41,8 @@ def extract_nuscenes(raw_root: str, interim_root: str) -> pathlib.Path:
             tar.extractall(path=target_dir.parent)
     except PermissionError:
         # Fallback: extract to a temporary directory where we have full rights
-        import tempfile, shutil
+        import tempfile
+        import shutil
         tmp_dir = pathlib.Path(tempfile.mkdtemp()) / "nusc_data" / "v1.0-mini"
         tmp_dir.parent.mkdir(parents=True, exist_ok=True)
         with tarfile.open(archive_path, "r:gz") as tar:

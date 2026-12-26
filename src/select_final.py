@@ -26,11 +26,9 @@ import mlflow.pytorch
 import numpy as np
 import torch
 
-from src.ablation import load_best_fusion_cfg
 from src.data.dataset import make_dataloader
-from src.optimize import build_model_from_trial_cfg
 from src.robustness import train_reference_model
-from src.train import compute_metrics, load_cfg
+from src.train import load_cfg
 
 
 def benchmark_model(model: torch.nn.Module, sample_inputs: dict, n_warmup: int = 20, n_runs: int = 200) -> dict:
@@ -75,7 +73,6 @@ def main():
     test_loader = make_dataloader("data/processed", "test", 64, 0, augment=False)
     batch = next(iter(test_loader))
     sample_inputs = batch["inputs"]
-    targets = batch["y"]
 
     comparison = {}
     trained_models = {}

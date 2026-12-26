@@ -19,7 +19,7 @@ import json
 import numpy as np
 import torch
 from torch.utils.data import Dataset, DataLoader
-from typing import Dict, Any, Optional, List
+from typing import Dict, Any, List
 
 
 # ---------------------------------------------------------------------------

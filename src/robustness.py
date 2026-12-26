@@ -20,7 +20,6 @@ Usage :
 import json
 import os
 import time
-from copy import deepcopy
 
 import matplotlib
 matplotlib.use("Agg")
@@ -77,7 +76,6 @@ def eval_missing_rate(model, test_loader, device, target_modality: str, drop_rat
     with torch.no_grad():
         for batch in test_loader:
             inputs = {m: t.clone().to(device) for m, t in batch["inputs"].items()}
-            mask = {m: v.clone() for m, v in batch["mask"].items()}
             y = batch["y"].to(device)
 
             # Appliquer le masquage échantillon par échantillon
