@@ -59,3 +59,13 @@
 1. **Petit jeu de données :** `v1.0-mini` ne fournit que 296 fenêtres (12 en test), ce qui explique que `concat` surpasse légèrement la Cross-Attention en ADE moyen et que les intervalles de confiance restent larges.
 2. **Sous-groupes :** Toutes les 12 fenêtres de test sont en mouvement (`moving`), aucune quasi-stationnaire n'étant présente dans le sous-split test.
 3. **Absence de perception visuelle :** Le modèle n'exploite pas les pixels caméra ni les autres usagers de la route (piétons, feux), il suppose donc que la dynamique CAN-bus passée suffit à anticiper les 3 prochaines secondes.
+
+---
+
+## 7. Conditions de déploiement, surveillance et IA responsable (Tâche 6)
+
+- **Packaging & Registre :** Exporté en TorchScript (`models/model_final.ts`, non-régression `0.0` d'écart) et chargé depuis **MLflow Model Registry** (`MotionForecastCrossAttention@champion`, promu en `v2` avec `ADE = 1.3520 m` lors du réentraînement).
+- **Service API & Conteneur :** FastAPI (`POST /predict`, `POST /explain`, `GET /health`, `GET /model-info`, `GET /metrics`) dans un conteneur Docker multi-étapes non-root (`p50 = 10.28 ms`, `75 req/s`).
+- **Surveillance :** Prometheus + Grafana (requêtes, erreurs, latence, modalités manquantes) et détection de dérive par test KS / distance de Wasserstein (`src/monitoring/drift.py`).
+- **Usages abusifs et risques :** Ne doit **jamais** être utilisé pour le contrôle autonome réel d'un véhicule sans redondance capteurs (vision/LiDAR/radar) ni validation sur un dataset complet.
+- **Protection des données :** Conformité à la **loi organique tunisienne n° 2004-63** et au **RGPD** — aucune donnée brute ou personnelle n'est journalisée ; seuls des résumés statistiques anonymisés sont conservés.

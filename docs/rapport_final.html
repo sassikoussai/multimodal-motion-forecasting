@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Rapport Final Multimodal Motion Forecasting</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Rapport Final Multimodal Motion Forecasting</h1>
+</header>
+<h1
+id="rapport-final-prédiction-de-trajectoire-multimodale-sur-nuscenes-dataops-modélisation-xai-et-déploiement-mlops">Rapport
+Final — Prédiction de Trajectoire Multimodale sur NuScenes (DataOps,
+Modélisation, XAI et Déploiement MLOps)</h1>
+<p><strong>Université SESAME — Module Deep Learning — Projet en binôme —
+A.U. 2026-2027</strong><br />
+<strong>Auteur :</strong> Sassi Koussai<br />
+<strong>Date de remise :</strong> 04/01/2027<br />
+<strong>Dépôt Git :</strong>
+https://github.com/sassikoussai/multimodal-motion-forecasting (tag
+<code>v1.0</code>)</p>
+<hr />
+<h2 id="introduction-problème-enjeux-et-intérêt-de-la-multimodalité">1.
+Introduction : problème, enjeux et intérêt de la multimodalité</h2>
+<p>La prédiction de trajectoire des véhicules autonomes consiste à
+anticiper les positions futures d’un véhicule sur un horizon de
+plusieurs secondes à partir de son état passé. Ce problème est au cœur
+de la planification de mouvement et de la sécurité routière : une erreur
+de quelques mètres à 3 secondes peut compromettre une manœuvre de
+freinage ou d’évitement.</p>
+<p>L’approche <strong>multimodale</strong> permet d’exploiter plusieurs
+sources d’information complémentaires : - La <strong>dynamique
+inertielle et cinématique</strong> issue du bus CAN (<code>sensor</code>
+: vitesse <span
+class="math inline"><em>v</em><sub><em>x</em></sub>, <em>v</em><sub><em>y</em></sub></span>,
+accélération <span
+class="math inline"><em>a</em><sub><em>x</em></sub>, <em>a</em><sub><em>y</em></sub></span>,
+taux de lacet <span class="math inline"><em>ψ̇</em></span>, position
+relative) qui capte les intentions instantanées (freinage, accélération,
+amorce de virage). - La <strong>géométrie de la trajectoire
+passée</strong> (<code>trajectory</code> : positions <span
+class="math inline">(<em>x</em>, <em>y</em>)</span> historiques dans le
+repère du véhicule) qui décrit la courbure récente du chemin suivi.</p>
+<p>À travers six tâches successives (T1 à T6), ce projet construit un
+système complet et reproductible allant de l’ingestion des données
+brutes NuScenes jusqu’au déploiement conteneurisé d’une API FastAPI
+surveillée en production avec boucle de réentraînement automatisée.</p>
+<hr />
+<h2 id="données-sources-collecte-préparation-et-data-card-t1t2">2.
+Données : sources, collecte, préparation et Data Card (T1–T2)</h2>
+<h3 id="source-et-alignement-temporel">2.1 Source et alignement
+temporel</h3>
+<p>Le jeu de données utilisé est <strong>NuScenes
+<code>v1.0-mini</code></strong> (Motional), composé de 10 scènes
+urbaines enregistrées à Boston et Singapour. Le pipeline d’ingestion
+(<code>src/ingestion/nuscenes.py</code>) extrait l’archive
+<code>v1.0-mini.tgz</code>, charge les tables JSON NuScenes et
+synchronise les signaux asynchrones du bus CAN sur les timestamps de la
+caméra frontale (<code>CAM_FRONT</code>) à une fréquence cible de
+<strong>10 Hz</strong>.</p>
+<h3 id="fenêtrage-nettoyage-et-découpage">2.2 Fenêtrage, nettoyage et
+découpage</h3>
+<p>Dans <code>src/alignment/windowing.py</code> et
+<code>src/preprocessing/utils.py</code>, chaque fenêtre valide comprend
+: - <strong>Historique :</strong> <span class="math inline">2, 0 s × 10
+Hz = 20</span> pas de temps (<code>sens.npy</code> de forme
+<code>(N, 20, 7)</code>). - <strong>Futur (cible) :</strong> <span
+class="math inline">3, 0 s × 10 Hz = 30</span> pas de temps
+(<code>fut.npy</code> de forme <code>(N, 30, 2)</code>). -
+<strong>Règles de qualité :</strong> exclusion de 98 fenêtres hors plage
+CAN, rejet des coupures CAN <span class="math inline"> &gt; 0, 2
+s</span>, filtrage des vitesses <span class="math inline"> &gt; 40
+m/s</span> et accélérations <span class="math inline"> &gt; 15
+m/s<sup>2</sup></span>.</p>
+<p>Au total, <strong>296 fenêtres réelles</strong> sont conservées
+(<code>71</code> quasi-stationnaires). Le découpage est effectué
+<strong>par scène</strong>
+(<code>VAL_SCENES = [scene-1077, scene-1094]</code>) afin d’éviter toute
+fuite temporelle : <strong>236</strong> échantillons en entraînement,
+<strong>48</strong> en validation et <strong>12</strong> en test. La
+normalisation Z-score (<code>norm.json</code>) est calculée uniquement
+sur l’ensemble d’entraînement. <em>(Voir <code>docs/data_card.md</code>
+en annexe.)</em></p>
+<hr />
+<h2 id="architecture-dataops-mlops-du-système-complet-t3-t6">3.
+Architecture DataOps / MLOps du système complet (T3, T6)</h2>
+<p>Le système repose sur une chaîne automatisée et traçable de bout en
+bout :</p>
+<pre><code>Collecte NuScenes (T1-T2)
+  └─► Pipeline DVC (13 stages : extract -&gt; windowing -&gt; train -&gt; evaluate -&gt; optuna -&gt; ablation -&gt; robustness -&gt; explain -&gt; select_final)
+        └─► MLflow Tracking &amp; Model Registry (MotionForecastCrossAttention@champion)
+              └─► Export TorchScript + FastAPI + Streamlit (Docker Compose)
+                    └─► Surveillance (Prometheus + Grafana + Drift KS/Wasserstein)
+                          └─► Boucle de réentraînement (Challenger vs Champion -&gt; Promotion)</code></pre>
+<ul>
+<li><strong>Versionnement des données et pipelines :</strong> DVC
+(<code>dvc.yaml</code>, <code>.dvc/config</code>) garantit qu’un tiers
+peut reproduire l’ensemble des expériences avec
+<code>dvc repro</code>.</li>
+<li><strong>Intégration continue (CI/CD) :</strong>
+<code>.github/workflows/ci.yml</code> exécute <code>ruff</code>, les
+tests unitaires, un <em>smoke test</em> d’entraînement des 4 modèles, la
+construction de l’image Docker, des tests HTTP réels
+(<code>/health</code>, <code>/predict</code>) sur le conteneur et la
+publication vers GitHub Container Registry (GHCR) sur tag
+<code>v*</code>.</li>
+</ul>
+<hr />
+<h2 id="état-de-lart-de-la-fusion-et-choix-de-lapproche-t3">4. État de
+l’art de la fusion et choix de l’approche (T3)</h2>
+<p>Trois grandes familles de fusion multimodale ont été comparées : 1.
+<strong>Fusion précoce (Early) :</strong> concaténation brute des
+signaux avant encodage, sensible aux différences d’échelle et de
+fréquence. 2. <strong>Fusion tardive (Late) :</strong> moyenne des
+prédictions de modèles unimodaux indépendants, simple mais incapable de
+modéliser les interactions fines entre modalités. 3. <strong>Fusion
+intermédiaire par Cross-Attention :</strong> chaque modalité est encodée
+dans un espace latent commun (<code>embed_dim</code>), puis interroge
+l’autre modalité via un mécanisme d’attention multi-tête (<span
+class="math inline"><em>Q</em>, <em>K</em>, <em>V</em></span>).</p>
+<p>La <strong>Cross-Attention bidirectionnelle</strong> a été retenue en
+Tâche 3 pour sa capacité à pondérer dynamiquement la contribution des
+capteurs et de la trajectoire passée tout en supportant nativement les
+modalités manquantes via un masquage et un <em>modality
+dropout</em>.</p>
+<hr />
+<h2 id="modèles-entraînement-et-premiers-résultats-t4">5. Modèles,
+entraînement et premiers résultats (T4)</h2>
+<h3 id="architecture-modulaire-srcmodels">5.1 Architecture modulaire
+(<code>src/models/</code>)</h3>
+<ul>
+<li><strong><code>SensorEncoder</code> (<code>CNN 1D</code>) :</strong>
+deux convolutions 1D (<code>7 -&gt; 64 -&gt; 128</code>) +
+<code>AdaptiveAvgPool1d</code> + projection linéaire vers
+<code>embed_dim</code>.</li>
+<li><strong><code>TrajEncoder</code> (<code>MLP</code>) :</strong>
+aplatissement <code>(20, 2) -&gt; 40</code> puis deux couches linéaires
+vers <code>embed_dim</code>.</li>
+<li><strong><code>CrossAttentionFusion</code> :</strong> deux modules
+<code>nn.MultiheadAttention</code> (<code>sensor -&gt; traj</code> et
+<code>traj -&gt; sensor</code>) avec connexions résiduelles,
+<code>LayerNorm</code> et projection finale.</li>
+<li><strong><code>RegressionHead</code> :</strong> MLP prédisant
+<code>(30, 2)</code> coordonnées futures.</li>
+</ul>
+<h3 id="baselines-et-suivi-mlflow">5.2 Baselines et suivi MLflow</h3>
+<p>Trois baselines (<code>unimodal_sensor</code>,
+<code>unimodal_traj</code>, <code>concat</code>) et le modèle retenu
+(<code>fusion</code>) sont entraînés avec le même protocole
+(<code>AdamW</code>, <code>ReduceLROnPlateau</code>,
+<code>grad_clip=1.0</code>, <em>early stopping</em> patience 10,
+<code>MSELoss</code>) et tracés dans MLflow (<code>mlflow.db</code>)
+avec le commit Git et les artefacts. Les 7 tests unitaires de
+<code>tests/test_model.py</code> (dimensions, modalités manquantes,
+sur-apprentissage sur un batch, reproductibilité CPU) passent
+intégralement.</p>
+<hr />
+<h2 id="évaluation-approfondie-optimisation-et-explicabilité-t5">6.
+Évaluation approfondie, optimisation et explicabilité (T5)</h2>
+<h3 id="protocole-rigoureux-5-graines-bootstrap-wilcoxon">6.1 Protocole
+rigoureux (5 graines, Bootstrap, Wilcoxon)</h3>
+<p>Sur les vraies données NuScenes (5 graines
+<code>[42, 0, 1, 2, 3]</code>), avant optimisation : -
+<code>unimodal_sensor</code> : <code>ADE = 1.1170 ± 0.2008 m</code> (IC
+95 % <code>[0.7229, 1.5989]</code>) - <code>unimodal_traj</code> :
+<code>ADE = 2.1921 ± 0.0870 m</code> - <code>concat</code> :
+<code>ADE = 1.1414 ± 0.1444 m</code>
+(<code>FDE = 2.0681 ± 0.2116 m</code>) - <code>fusion</code> :
+<code>ADE = 1.6709 ± 0.2436 m</code> (test de Wilcoxon par échantillon
+vs <code>concat</code> : <code>p = 0.0269</code>).</p>
+<h3 id="optimisation-optuna-tpe-medianpruner">6.2 Optimisation Optuna
+(TPE + MedianPruner)</h3>
+<p>Avec un budget équitable de <strong>15 essais Optuna par
+modèle</strong> (évalués uniquement sur la validation) : -
+<code>unimodal_traj</code> passe de
+<code>2.19 m → 1.3809 ± 0.5211 m</code>. - <code>fusion</code> passe de
+<code>1.67 m → 1.3822 ± 0.1302 m</code> (variance divisée par ~2) grâce
+à une capacité plus compacte (<code>embed_dim=64</code>,
+<code>heads=2</code>, <code>lr_enc=2.36e-4</code>,
+<code>lr_fus=4.33e-3</code>, <code>modality_dropout=0.2</code>). -
+<code>concat</code> atteint <code>1.1634 ± 0.2001 m</code>.</p>
+<h3 id="ablations-robustesse-et-xai">6.3 Ablations, robustesse et
+XAI</h3>
+<ul>
+<li><strong>Ablations (5 graines) :</strong> retirer
+<code>modality_dropout</code> dégrade l’ADE de <code>+0.1977 m</code>
+(<code>1.58 m</code>) et figer les encodeurs le dégrade de
+<code>+0.4660 m</code> (<code>1.85 m</code>).</li>
+<li><strong>Robustesse :</strong> lorsque <code>trajectory</code> est
+absente à 100 %, l’ADE de <code>fusion</code> ne passe que de
+<code>1.370 m → 1.613 m</code>. En cas de conflit volontaire entre
+modalités (<code>sensor[i]</code> + <code>traj[j]</code>), le modèle
+détecte l’incohérence (<code>+0.40 m</code>) et suit prioritairement
+<code>sensor</code>.</li>
+<li><strong>Explicabilité (XAI) :</strong> les <strong>valeurs de
+Shapley exactes</strong> confirment la contribution des deux modalités
+(<code>sensor = +4.478 m</code>, <code>trajectory = +3.151 m</code>).
+<strong>Integrated Gradients</strong> identifie <code>vx</code>
+(<code>182.3</code>) et <code>rel_x</code> (<code>107.3</code>) comme
+variables dominantes. Le <strong>test de fidélité</strong> montre qu’un
+masquage des 20 % d’entrées les plus importantes selon IG dégrade l’ADE
+à <code>4.771 m</code> contre <code>1.440 m</code> pour un masquage
+aléatoire.</li>
+</ul>
+<hr />
+<h2 id="déploiement-monitoring-et-boucle-de-réentraînement-t6">7.
+Déploiement, monitoring et boucle de réentraînement (T6)</h2>
+<h3 id="packaging-et-cohérence-traininférence">7.1 Packaging et
+cohérence train/inférence</h3>
+<p><code>src/serving/export.py</code> charge le modèle depuis
+<strong>MLflow Model Registry</strong>
+(<code>models:/MotionForecastCrossAttention@champion</code>), lie sa
+version au commit Git et au hash MD5 des données, puis l’exporte en
+<strong>TorchScript</strong> (<code>models/model_final.ts</code>). Les
+tests de <code>tests/test_packaging.py</code> vérifient un écart maximal
+de <strong><code>0.0</code></strong> entre PyTorch et TorchScript ainsi
+que la stricte identité du prétraitement
+(<code>src/serving/preprocess.py</code> vs
+<code>MultimodalDataset</code>).</p>
+<h3 id="api-fastapi-et-interface-de-démonstration">7.2 API FastAPI et
+interface de démonstration</h3>
+<p>L’API (<code>src/api/app.py</code>) expose
+<code>POST /predict</code>, <code>POST /explain</code>,
+<code>GET /health</code>, <code>GET /model-info</code> et
+<code>GET /metrics</code> (Prometheus) avec validation Pydantic stricte.
+Les <strong>8 tests HTTP réels</strong> (<code>tests/test_api.py</code>)
+passent avec une latence <strong><code>p50 = 10.28 ms</code></strong>,
+<strong><code>p95 = 29.07 ms</code></strong> et un débit de
+<strong><code>75.0 req/s</code></strong>. Une maquette Figma dédiée
+(<code>MotionForecast Multimodal UI</code>) a guidé le développement de
+l’interface <strong>Streamlit</strong> (<code>src/ui/demo.py</code>)
+permettant de tester interactivement les prédictions, le masquage d’une
+modalité et les explications XAI.</p>
+<h3 id="conteneurisation-surveillance-et-réentraînement">7.3
+Conteneurisation, surveillance et réentraînement</h3>
+<ul>
+<li><strong>Docker &amp; Compose :</strong> un <code>Dockerfile</code>
+multi-étapes (utilisateur non-root <code>appuser</code>, PyTorch CPU) et
+<code>docker-compose.yml</code> orchestrent l’API, Streamlit, MLflow,
+Prometheus (<code>monitoring/prometheus.yml</code>) et Grafana.</li>
+<li><strong>Surveillance de dérive
+(<code>src/monitoring/drift.py</code>) :</strong> un flux de production
+en 4 phases avec dérive progressive sur <code>vx</code> et augmentation
+des modalités manquantes (<code>5 % → 45 %</code>) déclenche des alertes
+automatiques dès franchissement des seuils
+(<code>ks_p_value &lt; 0.05</code> ou
+<code>missing_rate &gt; 25 %</code>).</li>
+<li><strong>Boucle Challenger vs Champion (<code>src/retrain.py</code>)
+:</strong> le réentraînement produit un candidat Challenger
+(<code>ADE = 1.3520 m</code>) qui surpasse le Champion <code>v1</code>
+(<code>ADE = 1.3701 m</code>) et est automatiquement promu
+<strong><code>@champion</code> (<code>v2</code>)</strong> dans le
+registre MLflow.</li>
+</ul>
+<hr />
+<h2 id="ia-responsable-risques-biais-et-données-personnelles">8. IA
+responsable : risques, biais et données personnelles</h2>
+<ul>
+<li><strong>Risques et usages abusifs :</strong> le modèle repose
+uniquement sur le bus CAN sans caméra ni LiDAR ; il est strictement
+destiné au prototypage et ne doit pas piloter un véhicule réel sans
+redondance perceptuelle.</li>
+<li><strong>Protection des données :</strong> conformité avec la
+<strong>loi organique tunisienne n° 2004-63 du 27 juillet 2004</strong>
+et le <strong>RGPD</strong> — aucune donnée brute, image, visage ou
+identifiant n’est traité ni conservé ; les journaux d’inférence
+(<code>reports/inference_log.jsonl</code>) ne stockent que des moyennes
+statistiques anonymisées.</li>
+</ul>
+<hr />
+<h2 id="bilan-critique-limites-et-perspectives">9. Bilan critique,
+limites et perspectives</h2>
+<p>Ce projet a démontré la faisabilité d’une chaîne MLOps multimodale
+complète, reproductible et surveillée. La principale limite reste la
+taille restreinte de <code>NuScenes v1.0-mini</code> (296 fenêtres, 12
+en test), qui avantage les architectures simples (<code>concat</code>)
+face à la Cross-Attention en moyenne pure, bien que cette dernière offre
+la meilleure stabilité inter-graines (<code>±0.130 m</code>). En
+perspective, l’intégration d’un encodeur visuel léger sur
+<code>CAM_FRONT</code> et le passage à <code>NuScenes full</code>
+permettraient d’exploiter pleinement la puissance de la
+Cross-Attention.</p>
+<hr />
+<h2 id="annexes">Annexes</h2>
+<ul>
+<li><strong>Model Card :</strong> <a
+href="docs/model_card.md">docs/model_card.md</a></li>
+<li><strong>Data Card :</strong> <a
+href="docs/data_card.md">docs/data_card.md</a></li>
+<li><strong>Guide de reproduction :</strong> <a
+href="../README.md">README.md</a></li>
+<li><strong>Références :</strong> Sculley et al. (2015), Breck et
+al. (2017), Kreuzberger et al. (2023), Akiba et al. (Optuna, 2019),
+Sundararajan et al. (Integrated Gradients, 2017), Mitchell et al. (Model
+Cards, 2019), Loi organique tunisienne n° 2004-63 (2004).</li>
+</ul>
+</body>
+</html>

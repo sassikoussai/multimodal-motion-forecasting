@@ -1,0 +1,18 @@
+{
+  "elapsed_s": 32.48,
+  "champion_version": "1",
+  "champion_metrics": {
+    "mae": 0.8146271705627441,
+    "rmse": 1.3443951942987873,
+    "ade": 1.370132327079773,
+    "fde": 2.676652669906616
+  },
+  "challenger_metrics": {
+    "mae": 0.8516435623168945,
+    "rmse": 1.2264796429486982,
+    "ade": 1.3519588708877563,
+    "fde": 2.828495979309082
+  },
+  "promoted": true,
+  "new_champion_version": "2"
+}

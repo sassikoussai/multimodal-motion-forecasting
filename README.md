@@ -1,85 +1,87 @@
-# deepL — Pipeline multimodal NuScenes
+# Multimodal Motion Forecasting — NuScenes (MLOps End-to-End)
 
-Projet Deep Learning — Tâche 3 — Automatisation DataOps du pipeline multimodal.
+Projet de Deep Learning multimodal (Université SESAME — A.U. 2026-2027) couvrant le cycle complet **DataOps → Modélisation → Évaluation/XAI → Déploiement → Monitoring & Réentraînement**.
 
-## Présentation
+---
 
-Ce dépôt implémente un pipeline de données automatisé, testé, versionné et reproductible pour le dataset **NuScenes mini**. Il produit des tenseurs de fenêtrage passé/futur à partir des caméras et des données CAN-bus, prêts pour l'entraînement d'un modèle de prédiction de trajectoire.
+## Architecture complète du système
 
-## Structure du dépôt
-
-```
-deepL/
-├── configs/           # params.yaml : tous les paramètres du pipeline
-├── data/
-│   ├── raw/           # données brutes (suivies par DVC, ignorées par Git)
-│   ├── interim/       # données extraites
-│   └── processed/     # tenseurs finaux (.npy, .json)
-├── src/
-│   ├── common/        # config et logging
-│   ├── ingestion/     # chargement NuScenes + CAN-bus
-│   ├── preprocessing/ # utilitaires (interpolation, nettoyage)
-│   ├── alignment/     # fenêtrage passé/futur
-│   └── fusion/        # (réservé — Partie B)
-├── tests/             # tests de régression
-├── dvc.yaml           # définition des étapes du pipeline
-├── .github/workflows/ # intégration continue (GitHub Actions)
-└── README.md
+```mermaid
+flowchart LR
+    A["NuScenes v1.0-mini\n(Collecte T1-T2)"] --> B["Pipeline DVC\nextract + windowing (T3)"]
+    B --> C["Entraînement & Optuna\nBaselines + Cross-Attention\nMLflow Tracking (T4-T5)"]
+    C --> D["MLflow Model Registry\n@champion + TorchScript (T6)"]
+    D --> E["API FastAPI + UI Streamlit\nDocker Compose (T6)"]
+    E --> F["Monitoring\nPrometheus + Grafana + Drift KS"]
+    F -->|"Alerte dérive"| G["Réentraînement Challenger\nsrc/retrain.py"]
+    G -->|"Promotion si meilleur"| D
 ```
 
-## Installation
+---
 
-```bash
-git clone <url-du-depot>
-cd deepL
+## Reproduction complète (de zéro)
+
+### 1. Environnement et données
+```powershell
+git clone https://github.com/sassikoussai/multimodal-motion-forecasting.git
+cd multimodal-motion-forecasting
 python -m venv .venv
-.venv\Scripts\activate        # Windows
+.venv\Scripts\activate
 pip install -e ".[dev]"
 ```
 
-## Récupération des données (DVC)
-
-Les données sont versionnées avec DVC et stockées sur Google Drive.
-
-```bash
-dvc pull
-```
-
-Si c'est la première fois, DVC vous demandera de vous authentifier avec Google.
-
-> **Note :** Le fichier `data/raw/v1.0-mini.tgz` doit être présent pour lancer le pipeline complet.
-
-## Lancer le pipeline complet
-
-```bash
+### 2. Pipeline DataOps + Entraînement + Évaluation (DVC)
+```powershell
 dvc repro
 ```
+Ou étape par étape :
+- Extraction & fenêtrage : `python -m src.pipeline --stage extract` puis `--stage windowing`
+- Évaluation rigoureuse (5 graines, bootstrap, Wilcoxon) : `python -m src.eval_rigorous`
+- Optimisation Optuna + MLflow : `python -m src.optimize`
+- Ablations, Robustesse & XAI : `python -m src.ablation`, `python -m src.robustness`, `python -m src.explain`
+- Sélection finale & registre MLflow : `python -m src.select_final`
 
-Cette commande unique reconstruit toutes les données préparées à partir des sources brutes.
+### 3. Packaging, API & Interface de démonstration
+```powershell
+# Export TorchScript + alias @champion
+python -m src.serving.export
 
-## Lancer les tests
+# Lancer l'API FastAPI
+uvicorn src.api.app:app --host 0.0.0.0 --port 8000
 
-```bash
-pytest -v
+# Lancer l'interface Streamlit
+streamlit run src/ui/demo.py --server.port 8501
+
+# Lancer MLflow UI
+mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5000
 ```
 
-Le test de régression (`test_nuscenes_regression`) nécessite le fichier `data/raw/v1.0-mini.tgz`. Sans lui, il est automatiquement ignoré.
+### 4. Déploiement complet via Docker Compose
+```powershell
+docker compose up --build -d
+```
+Services exposés :
+- **API FastAPI :** http://localhost:8000/docs
+- **Interface Streamlit :** http://localhost:8501
+- **MLflow UI :** http://localhost:5000
+- **Prometheus :** http://localhost:9090
+- **Grafana :** http://localhost:3000 (`admin` / `admin`)
 
-## Paramètres
+### 5. Surveillance de dérive, réentraînement et tests
+```powershell
+# Simulation de dérive et seuils d'alerte
+python -m src.monitoring.drift
 
-Tous les paramètres sont externalisés dans [`configs/params.yaml`](configs/params.yaml) :
+# Boucle Challenger vs Champion
+python -m src.retrain
 
-| Paramètre | Valeur | Description |
-|---|---|---|
-| `HZ` | 10 | Fréquence d'échantillonnage (Hz) |
-| `HIST_S` | 2.0 | Durée de la fenêtre passée (secondes) |
-| `FUT_S` | 3.0 | Durée de la fenêtre future (secondes) |
-| `FRAME_STRIDE` | 6 | Pas entre les frames caméra |
-| `MAX_GAP_S` | 0.2 | Gap CAN-bus maximum toléré (secondes) |
-| `MAX_SPEED` | 40.0 | Vitesse maximale plausible (m/s) |
-| `MAX_ACC` | 15.0 | Accélération maximale plausible (m/s²) |
-| `CAMERA` | CAM_FRONT | Caméra utilisée |
+# Suite complète de tests (modèle, packaging, API HTTP)
+pytest tests/test_model.py tests/test_packaging.py tests/test_api.py -v
+```
 
-## Intégration continue
+---
 
-À chaque push, GitHub Actions exécute automatiquement le lint et les tests unitaires. Voir [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
+## Documentation
+- [Data Card](docs/data_card.md)
+- [Model Card](docs/model_card.md)
+- [Rapport Tâche 3](docs/rapport_tache3.md) | [Rapport Tâche 4](docs/rapport_tache4.md) | [Rapport Tâche 5](docs/rapport_tache5.md) | [Rapport Final](docs/rapport_final.md)

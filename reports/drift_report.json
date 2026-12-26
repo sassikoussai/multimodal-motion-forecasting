@@ -1,0 +1,156 @@
+{
+  "thresholds": {
+    "ks_p_value": 0.05,
+    "missing_rate": 0.25
+  },
+  "phases": [
+    {
+      "phase": "Phase 1 (Nominal)",
+      "missing_traj_rate": 0.05,
+      "drifted_features_count": 4,
+      "feature_drift": {
+        "vx_mean": {
+          "ks_stat": 0.4435,
+          "ks_p_value": 0.0,
+          "wasserstein": 4.1497,
+          "drift_detected": true
+        },
+        "ax_mean": {
+          "ks_stat": 0.6596,
+          "ks_p_value": 0.0,
+          "wasserstein": 0.8672,
+          "drift_detected": true
+        },
+        "yaw_mean": {
+          "ks_stat": 0.4006,
+          "ks_p_value": 0.0,
+          "wasserstein": 0.0742,
+          "drift_detected": true
+        },
+        "traj_disp": {
+          "ks_stat": 0.4435,
+          "ks_p_value": 0.0,
+          "wasserstein": 8.1316,
+          "drift_detected": true
+        }
+      },
+      "prediction_drift": {
+        "ks_stat": 0.5017,
+        "ks_p_value": 0.0,
+        "mean_pred_disp_m": 30.115
+      },
+      "alert_triggered": true
+    },
+    {
+      "phase": "Phase 2 (D\u00e9rive l\u00e9g\u00e8re)",
+      "missing_traj_rate": 0.15,
+      "drifted_features_count": 4,
+      "feature_drift": {
+        "vx_mean": {
+          "ks_stat": 0.4935,
+          "ks_p_value": 0.0,
+          "wasserstein": 4.952,
+          "drift_detected": true
+        },
+        "ax_mean": {
+          "ks_stat": 0.6432,
+          "ks_p_value": 0.0,
+          "wasserstein": 0.8595,
+          "drift_detected": true
+        },
+        "yaw_mean": {
+          "ks_stat": 0.4734,
+          "ks_p_value": 0.0,
+          "wasserstein": 0.0906,
+          "drift_detected": true
+        },
+        "traj_disp": {
+          "ks_stat": 0.4562,
+          "ks_p_value": 0.0,
+          "wasserstein": 8.1179,
+          "drift_detected": true
+        }
+      },
+      "prediction_drift": {
+        "ks_stat": 0.4153,
+        "ks_p_value": 0.0,
+        "mean_pred_disp_m": 18.349
+      },
+      "alert_triggered": true
+    },
+    {
+      "phase": "Phase 3 (D\u00e9rive mod\u00e9r\u00e9e)",
+      "missing_traj_rate": 0.3,
+      "drifted_features_count": 4,
+      "feature_drift": {
+        "vx_mean": {
+          "ks_stat": 0.5729,
+          "ks_p_value": 0.0,
+          "wasserstein": 6.1329,
+          "drift_detected": true
+        },
+        "ax_mean": {
+          "ks_stat": 0.6432,
+          "ks_p_value": 0.0,
+          "wasserstein": 0.8949,
+          "drift_detected": true
+        },
+        "yaw_mean": {
+          "ks_stat": 0.4862,
+          "ks_p_value": 0.0,
+          "wasserstein": 0.1348,
+          "drift_detected": true
+        },
+        "traj_disp": {
+          "ks_stat": 0.4059,
+          "ks_p_value": 0.0,
+          "wasserstein": 8.1044,
+          "drift_detected": true
+        }
+      },
+      "prediction_drift": {
+        "ks_stat": 0.4028,
+        "ks_p_value": 0.0,
+        "mean_pred_disp_m": 18.066
+      },
+      "alert_triggered": true
+    },
+    {
+      "phase": "Phase 4 (D\u00e9rive s\u00e9v\u00e8re)",
+      "missing_traj_rate": 0.45,
+      "drifted_features_count": 4,
+      "feature_drift": {
+        "vx_mean": {
+          "ks_stat": 0.6395,
+          "ks_p_value": 0.0,
+          "wasserstein": 8.232,
+          "drift_detected": true
+        },
+        "ax_mean": {
+          "ks_stat": 0.6932,
+          "ks_p_value": 0.0,
+          "wasserstein": 0.904,
+          "drift_detected": true
+        },
+        "yaw_mean": {
+          "ks_stat": 0.5031,
+          "ks_p_value": 0.0,
+          "wasserstein": 0.2766,
+          "drift_detected": true
+        },
+        "traj_disp": {
+          "ks_stat": 0.4562,
+          "ks_p_value": 0.0,
+          "wasserstein": 8.5362,
+          "drift_detected": true
+        }
+      },
+      "prediction_drift": {
+        "ks_stat": 0.4379,
+        "ks_p_value": 0.0,
+        "mean_pred_disp_m": 18.724
+      },
+      "alert_triggered": true
+    }
+  ]
+}
